@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth, height=0.39\textwidth, xmin=7, xmax=41, ymode=log, log basis y=10, ymin=1, ymax=1000,
+  xtick={8,12,...,40}, minor xtick={10,14,...,38}, ytick={1,10,100,1000}, yticklabels={1,10,100,1000},
+  xlabel={even order $n$}, ylabel={exponent of $2$ in $D_n$},
+  legend style={at={(0.5,-0.32)}, anchor=north, font=\footnotesize, cells={anchor=west}, column sep=1em, draw=black!50}, legend columns=2,
+  clip=false]
+\addplot[thick, blue!70!black, mark=*, mark size=1.4pt] coordinates {(8,13) (10,22) (12,33) (14,47) (16,64) (18,82) (20,103) (22,127) (24,153) (26,181) (28,211) (30,245) (32,282) (34,319) (36,359) (38,403) (40,448)};
+\addlegendentry{this paper (Theorem~\ref{thm:quadratic}(a))}
+\addplot[thick, black, dashed, mark=square*, mark size=1.3pt, mark options={solid}] coordinates {(8,10) (10,9) (12,12) (14,12) (16,19) (18,17) (20,20) (22,20) (24,25) (26,24) (28,27) (30,27) (32,36) (34,33) (36,36) (38,36) (40,41)};
+\addlegendentry{the most a congruence can see}
+\addplot[thick, black!60, densely dotted, mark=triangle*, mark size=1.6pt, mark options={solid}] coordinates {(8,3) (10,3) (12,4) (14,4) (16,7) (18,7) (20,8) (22,8) (24,10) (26,10) (28,11) (30,11) (32,15) (34,15) (36,16) (38,16) (40,18)};
+\addlegendentry{Berndsen's bound (2012)}
+\addplot[only marks, black, mark=star, mark size=3.5pt, thick] coordinates {(8,17) (10,33)};
+\addlegendentry{exact value ($n=8,10$)}
+\draw[black!45, dash dot] (axis cs:26,1) -- (axis cs:26,1000);
+\node[anchor=south east, font=\small] at (axis cs:25.7,195) {$181$};
+\node[anchor=north east, font=\small, fill=white, inner sep=1.5pt] at (axis cs:25.7,900)
+  {$n=26$, the smallest open order};
+\end{axis}
+\end{tikzpicture}

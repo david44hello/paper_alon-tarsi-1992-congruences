@@ -1,0 +1,52 @@
+\section{Notation and known facts}\label{sec:notation}
+
+We index rows, columns and symbols by $[n]=\{1,\dots,n\}$, and view a Latin square $L$ as a map $[n]^2\to[n]$,
+$(r,c)\mapsto L(r,c)$. Its row $r$ is the permutation $\rho_r=L(r,\cdot)$, which sends a column to a symbol, and its column
+$c$ is the permutation $\gamma_c=L(\cdot,c)$, which sends a row to a symbol. For a symbol $s$ let $\zeta_s$ be the
+permutation that sends a row $r$ to the column $c$ with $L(r,c)=s$. Put
+\[
+\sgn_{\mathrm{row}}(L)=\prod_r\sgn\rho_r,\qquad \sgn_{\mathrm{col}}(L)=\prod_c\sgn\gamma_c,\qquad
+\sgn_{\mathrm{sym}}(L)=\prod_s\sgn\zeta_s,
+\]
+and let $\eps(L)=\sgn_{\mathrm{row}}(L)\,\sgn_{\mathrm{col}}(L)$ be the \emph{sign} of $L$. Thus $L$ is even if
+$\eps(L)=1$ and odd if $\eps(L)=-1$. Then
+\[
+\Delta_n=\sum_L\eps(L)=L^e_n-L^o_n,
+\]
+the sum over all Latin squares of order $n$. A Latin square is \emph{reduced} if its first row and its first column are
+$1,2,\dots,n$ in this order, and $D_n$ is the sum of $\eps(L)$ over the reduced squares. As in the introduction,
+$v_q(x)$ is the exponent of the prime $q$ in $x$, with $v_q(0)=\infty$.
+
+An \emph{isotopy} is a triple $\sigma=(\sigma_1,\sigma_2,\sigma_3)\in S_n^3$ of permutations of the rows, the columns and
+the symbols. It acts on Latin squares by $(\sigma L)(\sigma_1(r),\sigma_2(c))=\sigma_3(L(r,c))$. So row $\sigma_1(r)$ of
+$\sigma L$ is $\sigma_3\circ\rho_r\circ\sigma_2^{-1}$, and column $\sigma_2(c)$ is $\sigma_3\circ\gamma_c\circ\sigma_1^{-1}$.
+An isotopy that fixes $L$ is an \emph{autotopism} of $L$. We use three known facts.
+
+\begin{itemize}
+\item \emph{Janssen's identity} \cite[Theorem~3.2]{Jan95}, first proved by Richard Wilson \cite[p.~12]{Ber12} (see also
+\cite[(1.2)]{SW12}): for every Latin square $L$ of order
+$n$,
+\begin{equation}\label{eq:janssen}
+\sgn_{\mathrm{row}}(L)\,\sgn_{\mathrm{col}}(L)\,\sgn_{\mathrm{sym}}(L)=(-1)^{n(n-1)/2}.
+\end{equation}
+\item \emph{Isotopy invariance} \cite[(1.4)]{SW12}: by the formulas for the rows and columns of $\sigma L$,
+$\sgn_{\mathrm{row}}(\sigma L)=\sgn_{\mathrm{row}}(L)\,(\sgn\sigma_2\sgn\sigma_3)^n$ and
+$\sgn_{\mathrm{col}}(\sigma L)=\sgn_{\mathrm{col}}(L)\,(\sgn\sigma_1\sgn\sigma_3)^n$. Hence, for even $n$,
+\begin{equation}\label{eq:isotopy}
+\eps(\sigma L)=\eps(L)\qquad(\sigma\in S_n^3).
+\end{equation}
+\item \emph{Normalization} \cite[(1.5), (1.8)]{SW12}: for even $n$,
+\begin{equation}\label{eq:normal}
+\Delta_n=n!\,(n-1)!\,D_n .
+\end{equation}
+\end{itemize}
+
+Stones and Wanless's $b_n$ \cite[Section~5]{SW12} is our $c_n$.
+They also define $n!\,n/\gcd(D_n,n!\,n)$, denoted $c_n$ in \cite{SW12}.
+For even $n$ the two agree: as $(n!)^3=n!\,(n-1)!\cdot n!\,n$, the normalization
+\eqref{eq:normal} gives
+\begin{equation}\label{eq:cn-reduced}
+c_n=\frac{n!\,n}{\gcd(D_n,\,n!\,n)}=\frac{(n!)^3}{\gcd\bigl(\Delta_n,(n!)^3\bigr)} .
+\end{equation}
+As the exponent of a prime $q$ in $n!\,n$ is $v_q(n!)+v_q(n)$, this is the statement of the introduction: $q\nmid c_n$
+exactly when the natural modulus $M_q(n)$ divides $D_n$.

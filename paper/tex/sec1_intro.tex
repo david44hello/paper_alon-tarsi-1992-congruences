@@ -1,0 +1,201 @@
+\section{Introduction}\label{sec:intro}
+
+A \emph{Latin square} of order $n$ is an $n\times n$ array filled with the symbols $1,\dots,n$ so that every symbol
+occurs exactly once in each row and exactly once in each column. Read from left to right, each row is a permutation of the
+symbols, and read from top to bottom, so is each column. A Latin square is \emph{even} if the product of the signs of
+these $2n$ permutations is $+1$, and \emph{odd} if it is $-1$ (Figure~\ref{fig:evenodd}). Let $L^e_n$ and $L^o_n$ be the
+numbers of even and odd Latin squares of order $n$. For odd $n>1$ these numbers are equal: exchanging the first two rows
+of a square leaves the set of row permutations unchanged and composes every column permutation with a transposition, so
+it changes the sign of the square by $(-1)^n=-1$ and pairs the even squares with the odd ones. For even $n$ no such
+pairing is known, and Alon and Tarsi conjectured that none exists.
+
+
+\medskip
+\noindent\textbf{The Alon--Tarsi conjecture} (1992 \cite{AT92}). \emph{For every even $n$, $L^e_n\ne L^o_n$.}
+
+\begin{table}[t]
+\caption{The best results before this paper and the new results.
+Here $D_n$ is the number of even minus odd Latin squares whose first row and first column are $1,\dots,n$.
+For a prime $q$, $v_q(x)$ is its exponent in a nonzero integer $x$, with $v_q(0)=\infty$.}\label{tab:results}
+\vspace{-4pt}
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}}
+\toprule
+Best result before this paper & New result\\
+\midrule
+$c_n$ for $n\le9$ \cite[Section~5]{SW12} and $n=10$ (from \cite{Ber12}); for all even $n$: $n-1\mid c_n$ when $n-1$ is
+prime \cite{Dri97}, and no prime $q$ with $n/2<q<n-1$ divides $c_n$ \cite[Theorem~3.5]{SW12}. &
+$c_n$ for every even $n\ge8$: $c_n=n-1$ if $n-1$ is prime, and $c_n=1$ otherwise (Theorem~\ref{thm:A}).\\[3pt]
+$q^{v_q((n/2)!)}\mid D_n$, from $(n/2)!\mid D_n$ \cite[Theorem~2.14]{Ber12}; one more factor $q$ for some $n$ and $q$
+\cite[Theorem~3.4 and Table~4]{SW12}; $q\mid D_n$ for every prime $q\le n-2$ \cite[Theorem~3.5]{SW12}. &
+$M_q(n)=q^{v_q(n!)+v_q(n)}$ divides $D_n$ for every even $n\ge8$ and every prime $q\le n-2$ (Theorem~\ref{thm:B}).\\[3pt]
+Linear in $n$: $v_q(L^e_n-L^o_n)\ge v_q(n!\,(n-1)!)+v_q((n/2)!)$ \cite[Theorem~2.14]{Ber12}, plus $1$ in the cases
+above \cite{SW12}; $2^{10}\mid D_{26}$ \cite[Theorem~3.2]{SW12}. &
+A lower bound for $v_q(L^e_n-L^o_n)$ that is quadratic in $n$ for every fixed prime $q$; for $q=2$ it is at least
+$v_2((n-1)!)+n^2/4$ (Theorem~\ref{thm:C}). At $n=26$ the exact bound gives $2^{181}\mid D_{26}$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\medskip
+For more than three decades the Alon--Tarsi conjecture has stood among the central open problems in combinatorics; it carries the highest importance rating in the Open Problem Garden~\cite{OPG}. Alon and Tarsi showed that it implies Dinitz's conjecture on list colorings of the $n\times n$ array for even $n$ (Galvin later proved Dinitz's conjecture by other means~\cite{Gal95}, a proof featured in Aigner and Ziegler's \emph{Proofs from THE BOOK}~\cite[Chapter~38]{AZ18}). Huang and Rota~\cite{HR94} showed that the Alon--Tarsi conjecture implies Rota's basis conjecture (1989) in even dimension over characteristic~$0$ (the subject of the collaborative Polymath~12 project~\cite{Poly12} and active recent work~\cite{Sau24}). Beyond combinatorics, Kumar and Landsberg~\cite{KL15} linked the conjecture to a case of the Hadamard--Howe conjecture and to non-vanishing $\mathrm{SU}(n)$ integrals in geometric complexity theory, while B\"urgisser and Ikenmeyer~\cite{BI17} and Amanov and Yeliussizov~\cite{AY23} connected it to fundamental invariants of tensors and rectangular Kronecker coefficients.
+
+Despite this attention, the conjecture is known only for two infinite families of even orders: when $n-1$ is prime, by Drisko~\cite{Dri97}, and when $n+1$ is prime, by Glynn~\cite{Gly10}. These two results cover every even order below $26$, so $26$ is the smallest open order. (A proof for $n=2^rp$~\cite{Dri98} rests on a result of Zappa that Glynn found to be unreliable~\cite{Gly10}. That case therefore remains open~\cite[p.~7]{SW12}.)
+
+Drisko's proof, a congruence, is the starting point of this paper. Renaming the rows, the columns and the
+symbols of a Latin square gives another Latin square. These renamings form the \emph{isotopy group} $S_n^3$, of order
+$(n!)^3$. For even $n$ they do not change the sign of a square. Put $\Delta_n=L^e_n-L^o_n$. When a group $G$ whose order
+is a power of a prime $q$ acts on the Latin squares by isotopies, the squares fall into orbits, and the squares in one
+orbit have the same sign. A free orbit has $|G|$ squares of the same sign and contributes $\pm|G|$ to $\Delta_n$, so
+\begin{equation}\label{eq:orbit}
+\Delta_n\equiv\bigl(\text{signed number of squares in the smaller orbits}\bigr)\pmod{|G|}.
+\end{equation}
+The squares on the right are fixed by some element of $G$ other than the identity. Their nontrivial symmetries make
+the smaller-orbit contributions accessible to counting in the cases below. For $n=p+1$, $p$ an odd prime, Drisko took for $G$ a Sylow $p$-subgroup of $S_n^3$, of
+order $p^3$, counted these squares and found $\Delta_n\equiv\pm p^2\pmod{p^3}$. This shows $L^e_n\ne L^o_n$. We call the orders $n=p+1$, $p$ an odd prime,
+\emph{Drisko's orders}. (Glynn's
+congruence for $n=p-1$ is modulo $p=n+1$. It is not of this kind, because $p$ does not divide $(n!)^3$.)
+
+Can such a congruence decide the conjecture at other orders? Stones and Wanless examined this
+question in their paper ``How not to prove the Alon--Tarsi conjecture'' \cite{SW12}. A congruence modulo a divisor
+$m$ of $(n!)^3$ can show $\Delta_n\ne0$ only if $m$ does not divide $\Delta_n$, and then some prime divides $m$ to a
+higher power than it divides $\Delta_n$. So the primes that can be used are those dividing
+\[
+c_n=\frac{(n!)^3}{\gcd\bigl(\Delta_n,(n!)^3\bigr)}\qquad(n\text{ even}).
+\]
+In particular, if $c_n=1$, then $(n!)^3$ divides $\Delta_n$, every congruence modulo a divisor of $(n!)^3$ reads
+$\Delta_n\equiv0$, and no such congruence can prove the conjecture at order $n$. This is compatible with both
+$\Delta_n=0$ and a nonzero multiple of $(n!)^3$. (Stones and Wanless write $b_n$ for this
+number and $c_n$ for an equal one defined through reduced squares; see \eqref{eq:cn-reduced}.) They found $c_n$ for
+$n\le9$. At the even orders, $c_2=4$, $c_4=24$, $c_6=15$ and $c_8=7$. Their theorem \cite[Theorem~3.5]{SW12} also implies that no prime $q$ with
+$n/2<q<n-1$ divides $c_n$, and Drisko's congruence shows that $p=n-1$ divides $c_n$ whenever it is
+prime. Berndsen's computation of the case $n=10$ \cite[Table~2.2]{Ber12} gives $c_{10}=1$. Our main result determines $c_n$
+for every even $n\ge8$.
+
+\begin{samepage}
+\begin{mainthm}\label{thm:A}
+For every even $n\ge8$,
+\[
+c_n=\begin{cases} n-1 & \text{if $n-1$ is prime},\\ 1 & \text{otherwise}.\end{cases}
+\]
+Equivalently, $(n!)^3$ divides $L^e_n-L^o_n$ when $n-1$ is not prime, and $(n!)^3/(n-1)$, but not $(n!)^3$, divides it
+when $n-1$ is prime.
+\end{mainthm}
+\end{samepage}
+
+The orders $4$ and $6$ are Drisko's orders: $c_4=24$ is divisible by $3$, and $c_6=15$ by $5$. So, for every even $n>2$, a
+congruence modulo a divisor of $(n!)^3$ can prove the Alon--Tarsi conjecture at order $n$ exactly when $n-1$ is prime
+(Figure~\ref{fig:summary}).
+
+We prove Theorem~\ref{thm:A} one prime at a time. For a prime $q$ let $v_q(x)$ be the exponent of $q$ in a nonzero
+integer $x$, with $v_q(0)=\infty$. By the definition of $c_n$, $q\nmid c_n$ means that $q^{3v_q(n!)}$, the full power of $q$ in $(n!)^3$,
+divides $\Delta_n$. It is convenient to divide out a known factor: let $D_n$ be the number of even minus the number of
+odd \emph{reduced} Latin squares of order $n$, those whose first row and first column are $1,2,\dots,n$ in this order.
+For even $n$, $\Delta_n=n!\,(n-1)!\,D_n$ (see \eqref{eq:normal}), so $q\nmid c_n$ exactly when $D_n$ is divisible by
+\[
+M_q(n)=q^{\,v_q(n!)+v_q(n)},
+\]
+which we call the \emph{natural modulus} of $D_n$ at the prime $q$. A Sylow
+$q$-subgroup $G$ of $S_n^3$ has order $q^{3v_q(n!)}$, so \eqref{eq:orbit} determines $\Delta_n$ only modulo $q^{3v_q(n!)}$.
+After normalization, this is precisely the residue of $D_n$ modulo $M_q(n)$.
+Thus, for congruences modulo divisors of $(n!)^3$, the available $q$-adic information about $D_n$ is its residue modulo $M_q(n)$.
+Table~\ref{tab:results}
+compares our three theorems with what was known before.
+
+
+\begin{figure}[t]
+\input{fig/F2_evenodd.tex}
+\caption{An even and an odd Latin square of order $6$, with the sign of each row and each column ($6$ is the smallest
+even order with an odd square: every square of order $2$ or $4$ is even). The right square is the left one with two entries exchanged in each row that has blue shaded cells.
+The three row transpositions contribute $-1$, whereas the two column $3$-cycles contribute $+1$; hence the sign of the square changes.}
+\label{fig:evenodd}
+\end{figure}
+
+\begin{figure}[t]
+\input{fig/F1_summary.tex}
+\caption{Green marks a known usable prime for the specified congruence method; red marks its failure; grey hatching
+marks an undetermined value of $c_n$. Here $c_n=(n!)^3/\gcd(\Delta_n,(n!)^3)$ for even $n\le40$;
+$c_n=1$ blocks congruences modulo divisors of $(n!)^3$, not the Alon--Tarsi conjecture.
+Left: the computed values through $n=10$, and the known divisor $n-1$ at Drisko's orders.
+Right: Theorem A gives $c_n=n-1$ at Drisko's orders and $c_n=1$ otherwise, for even $n\ge8$;
+the pale dashed bars at $n=2,4,6$ are the computed values of Stones and Wanless.
+The smallest open order, $26$, is marked in bold in both panels; $c_{26}=1$.}
+\label{fig:summary}
+\end{figure}
+
+For even $n\ge8$, our second theorem gives divisibility by the natural modulus at every prime $q\le n-2$.
+
+\begin{mainthm}\label{thm:B}
+For every even $n\ge8$ and every prime $q\le n-2$, the natural modulus $M_q(n)=q^{\,v_q(n!)+v_q(n)}$ divides $D_n$.
+\end{mainthm}
+
+Every prime factor of $(n!)^3$ is at most $n-1$ when $n>2$ is even. Theorem~\ref{thm:B} therefore leaves only the prime
+$p=n-1$, when it is prime. There Drisko's congruence shows that $p$ exactly divides $c_n$. This is how
+Theorem~\ref{thm:A} follows (Section~\ref{sec:cn}).
+
+For $q=2$ and the odd primes $q\le n/3$ we prove Theorem~\ref{thm:B} through an exact identity instead of a
+congruence. For each fixed prime $q$, the bound we obtain, Theorem~\ref{thm:C}, grows quadratically in $n$. Let
+$f_q(n,N)$ be the least value of $v_q(m_1!\cdots m_N!)$ over all ways of writing $n=m_1+\dots+m_N$ with positive
+integers $m_i$.
+
+\begin{samepage}
+\begin{mainthm}\label{thm:C}
+For every even $n$ and every prime $q$,
+\[
+v_q(L^e_n-L^o_n)\ \ge\ v_q\bigl((n-1)!\bigr)+\sum_{N=1}^{n-1}f_q(n,N).
+\]
+The right side is at least $v_q(n!\,(n-1)!)+a(a-1)/2$ with $a=\lfloor n/q\rfloor$, a bound that is quadratic in $n$
+for every fixed $q$. For $q=2$ it is at least $v_2((n-1)!)+n^2/4$.
+\end{mainthm}
+\end{samepage}
+
+For example, the exact sum in Theorem~\ref{thm:C} gives $2^{181}\mid D_{26}$ (the form $n^2/4$ alone
+gives $2^{146}$). Before, only $2^{10}\mid D_{26}$ was known
+\cite[Theorem~3.2]{SW12} (also from $13!\mid D_{26}$ \cite[Theorem~2.14]{Ber12}), and the natural modulus is only
+$M_2(26)=2^{24}$. So the $2$-part of $D_n$ lies far beyond what any congruence modulo a divisor of $(n!)^3$ can see.
+Theorem~\ref{thm:C} is Theorem~\ref{thm:quadratic}(a), (b) and Corollary~\ref{cor:floor} below.
+
+\medskip
+\noindent\textbf{The ideas of the proofs.} The proof of Theorem~\ref{thm:B} splits the primes $q\le n-2$ into four
+ranges, each with its own argument (Figure~\ref{fig:primes}).
+
+\emph{The prime $2$ and the odd primes $q\le n/3$} (Section~\ref{sec:quadratic}). Here Theorem~\ref{thm:C}
+implies Theorem~\ref{thm:B}. It rests on an exact identity (Section~\ref{sec:circuit}): $L^e_n-L^o_n$ is, up to
+sign, $(n-1)!$ times the value at $x=-n$ of the circuit partition polynomial of the directed graph on $n-1$ vertices
+with one arc from each vertex to each other vertex and two loops at each vertex. This polynomial counts the ways of
+splitting the arcs into closed trails. A vertex can be removed by joining its incoming arcs to its outgoing ones
+(Figure~\ref{fig:elim}). At $x=-n$ each removal writes the value as the product of the factorials of the numbers of
+arcs into the removed vertex, times an integer combination of values for the smaller graphs. Removing the vertices one at a time collects one such product of
+factorials per step, and their exponents of $q$ add up to the quadratic bound.
+
+\emph{The odd primes $q$ with $n/3<q<n/2$} (Section~\ref{sec:sylow}). For $n=3q-1$ vertex removal already suffices;
+for $2q<n\le3q-3$, it falls short by one factor of
+$q$. We remove all vertices but $2q$ at once and group the resulting terms under the symmetric group of the remaining
+$2q$ vertices: a term with a small stabilizer comes in an orbit whose size is divisible by $q$, and in a term fixed
+by a $q$-cycle the $q$ walks that leave one vertex all end at one vertex $w$, so column $w$ of the smaller matrix has
+an entry at least $q+1$. This gives the extra factor $q$.
+
+\emph{The prime $q=n/2$} (Section~\ref{sec:twoq}). Here we return to
+Drisko's method, with a Sylow $q$-subgroup $\F_q^6$ of $S_n^3$. A M\"obius inversion over its subgroups expresses
+$\Delta_n$ modulo $q^6$ through the signed numbers of squares fixed by its subgroups of rank $1$, $2$ and $3$. Together,
+the subgroups of rank two and three contribute a multiple of $q^6$. Individual rank-one contributions are divisible by $q^4$; to determine their sum modulo $q^6$ we must retain their
+cancellation. The sum gives
+$\Delta_{2q}\equiv q^5\sum_{m=1}^{q-1}m^{-2}\pmod{q^6}$, and $\sum_{m=1}^{q-1}m^{-2}\equiv0\pmod q$ for $q\ge5$.
+
+\emph{The primes $q$ with $n/2<q\le n-2$.} Here $M_q(n)=q$, and $q\mid D_n$ is due to Stones and Wanless
+\cite[Theorem~3.5]{SW12}.
+
+\begin{figure}[t]
+\input{fig/F5_primes.tex}
+\caption{Shading separates the four prime ranges; the violet block highlights the case $q=n/2$. Each range names the argument that proves Theorem~\ref{thm:B} for its primes, shown here for $n=26$. All four
+ranges occur at $n=26$, and the only candidate left over, $n-1=25$, is not prime. Hence $c_{26}=1$, and no congruence modulo
+a divisor of $(n!)^3$ can decide the order $26$.}
+\label{fig:primes}
+\end{figure}
+
+Section~\ref{sec:notation} fixes notation and recalls the known facts we use. Sections~\ref{sec:circuit}
+and~\ref{sec:quadratic} prove Theorem~\ref{thm:C}, Section~\ref{sec:sylow} the case $n/3<q<n/2$, and
+Section~\ref{sec:twoq} the case $q=n/2$. Section~\ref{sec:cn} assembles the proofs of Theorems~\ref{thm:A}
+and~\ref{thm:B}, and Section~\ref{sec:discussion} discusses implications and open directions.

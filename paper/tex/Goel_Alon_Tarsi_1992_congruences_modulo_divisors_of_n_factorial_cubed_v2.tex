@@ -1,0 +1,97 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,array,capt-of}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows.meta,positioning,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
+\hypersetup{pdftitle={The Alon-Tarsi (1992) conjecture: for n>2, congruences modulo divisors of (n!)\string^3 can prove it
+only at Drisko's orders}, pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+
+\title[The Alon--Tarsi (1992) conjecture and congruences modulo divisors of $(n!)^3$]{The Alon--Tarsi (1992)
+conjecture: for $n>2$, congruences modulo divisors of $(n!)^3$ can prove it only at Drisko's orders}
+\author{Dave Goel}
+\subjclass[2020]{Primary 05B15; Secondary 05C45, 11A07, 20D20}
+\keywords{Latin squares, Alon--Tarsi conjecture, even and odd Latin squares, circuit partition polynomial, Sylow
+subgroups, congruences}
+\newif\ifdraftstamp \draftstampfalse
+\newcommand{\paperversion}{v2}
+\renewcommand{\datename}{}
+\date{}
+\dedicatory{\upshape\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24575579}{First version: November 26, 2026.}\textsuperscript{\normalfont 1}\quad This version: December 20, 2026.}
+
+\begin{document}
+
+\begin{abstract}
+A Latin square of even order is even or odd according to the product of the signs of its rows and columns, read as
+permutations. The Alon--Tarsi conjecture (1992) says that for every even $n$ the numbers $L^e_n$ and $L^o_n$ of even and
+odd Latin squares of order $n$ are different. Drisko proved it for $n=p+1$, $p$ an odd prime (Drisko's orders), by showing that
+$p^3$ does not divide $L^e_n-L^o_n$; here $p^3$ divides $(n!)^3$, the order of the group that renames the rows, the
+columns and the symbols. Stones and Wanless observed that a congruence modulo a divisor of $(n!)^3$ can prove the conjecture at order
+$n$ only through a prime factor of $c_n=(n!)^3/\gcd\bigl(L^e_n-L^o_n,(n!)^3\bigr)$. They found $c_n$ for $n\le9$, and
+their results show that no prime $q$ with $n/2<q<n-1$ divides it. We determine $c_n$ for every even $n\ge8$: $c_n=n-1$ if $n-1$ is
+prime, and $c_n=1$ otherwise. So, for $n>2$, such congruences can prove the conjecture at Drisko's orders and only there, and the smallest open
+order, $26$, needs a different method. The main tool is an exact identity expressing $L^e_n-L^o_n$, up to sign, as $(n-1)!$
+times a circuit-partition-polynomial value for the complete directed graph with two loops at each vertex.
+Successive vertex removals give a quadratic lower bound for the exponent of each fixed prime.
+A separate signed count of fixed Latin squares handles $q=n/2$.
+These results are verified in Lean.\footnotemark[2]
+\end{abstract}
+
+\maketitle
+\thispagestyle{empty}
+\interfootnotelinepenalty=10000
+\skip\footins=7pt plus 6pt minus 3pt
+\enlargethispage{44pt}
+\vspace{-14pt}
+\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-27, 03:16 UTC} --- v1.60 / first public Zenodo release (dated November 26, 2026 ET; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.24575579}{doi:10.5281/zenodo.24575579} (latest at \href{https://doi.org/10.5281/zenodo.24575578}{doi:10.5281/zenodo.24575578}; Lean~4 formalization at GitHub tag \texttt{v1.60}).
+\item \textbf{2026-12-20, 19:56 UTC} --- v2 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25461864}{doi:10.5281/zenodo.25461864} and GitHub \url{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright These results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000004&version=1} for the three main theorems. Lean source: \url{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v1.60/lean} Details: The paper comparison on v1.60 covers 43 statements, including the results of Drisko and of Stones and Wanless used here. The registration on v1.61 covers Theorems A, B and C.}
+\setcounter{footnote}{2}
+
+\input{sec1_intro.tex}
+\input{sec2_notation.tex}
+\input{sec3_circuit.tex}
+\input{sec4_quadratic.tex}
+\input{sec5_sylow.tex}
+\input{sec6_twoq.tex}
+\input{sec7_cn.tex}
+\input{sec8_discussion.tex}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Google's Gemini, Anthropic's Claude and OpenAI's ChatGPT. The author takes full responsibility for the paper.
+
+\input{refs.tex}
+
+\end{document}

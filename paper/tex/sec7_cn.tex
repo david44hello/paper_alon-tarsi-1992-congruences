@@ -1,0 +1,25 @@
+\section{Proof of Theorems~\ref{thm:A} and~\ref{thm:B}}\label{sec:cn}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let $n\ge8$ be even and $q\le n-2$ a prime. If $q=2$, or $q$ is odd with $q\le n/3$, the natural modulus $M_q(n)$
+divides $D_n$ by Theorem~\ref{thm:quadratic}(c). If $n/3<q<n/2$, it does by Theorem~\ref{thm:quad-P}. If $q=n/2$, then
+$q\ge5$ and $M_q(n)=q^3$ divides $D_n$ by Theorem~\ref{thm:twoq}. If $n/2<q\le n-2$, then $v_q(n!)=1$ and $q\nmid n$,
+so $M_q(n)=q$, and $q\mid D_n$ by Stones and Wanless \cite[Theorem~3.5]{SW12}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $n\ge8$ be even. Every prime factor of $n!\,n$ is at most $n$, and it is not $n$, because $n$ is even and $n>2$.
+By \eqref{eq:cn-reduced}, a prime $q$ divides $c_n$ if and only if $M_q(n)$ does not divide $D_n$. If $n-1$ is not prime,
+every prime factor of $n!\,n$ is at most $n-2$, and Theorem~\ref{thm:B} shows that $M_q(n)$ divides $D_n$ for each of
+them. Hence $n!\,n\mid D_n$ and $c_n=1$. If $p=n-1$ is prime, then $M_p(n)=p$, as $v_p(n!)=1$ and $p\nmid n$. The same argument shows that $n!\,n/p$
+divides $D_n$. Therefore
+$c_n\mid p$. Drisko's theorem \cite{Dri97} (stated as \cite[Theorem~1.4]{SW12}) gives
+$L^e_{p+1}-L^o_{p+1}\equiv(-1)^{(p+1)/2}p^2\pmod{p^3}$. Thus $v_p(\Delta_n)=2$. Since $v_p(n!\,(n-1)!)=2$, we get $p\nmid D_n$ and
+$c_n=p$.
+\end{proof}
+
+In both cases $n!\,n/(n-1)=n^2(n-2)!$ divides $D_n$, for every even $n\ge8$. Berndsen observed that $(n-2)!$ divides
+$D_n$ for even $n\le10$ \cite[p.~20]{Ber12}.
+
+The smaller even orders have $c_2=4$, $c_4=24$ and $c_6=15$, as stated in the introduction. At $n=6$, for
+example, $M_2(6)=2^5$ divides $D_6=2^8\,3^2$, but $M_3(6)=3^3$ does not.

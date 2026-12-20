@@ -1,0 +1,79 @@
+\section{A quadratic bound}\label{sec:quadratic}
+
+We now read off the bounds, by applying Proposition~\ref{prop:quad-ind} to the matrix $J+I$ of
+Proposition~\ref{prop:identity}.
+
+\begin{figure}[t]
+\input{fig/F3_twoadic.tex}
+\caption{How far the $2$-part of the count lies beyond what a congruence can see. For each even order $n$ from $8$ to
+$40$, the solid line shows the exponent $e$ for which this paper proves that $2^e$ divides $D_n$
+(Theorem~\ref{thm:quadratic}(a)). The dashed line shows $v_2(n!)+v_2(n)$: a congruence modulo a divisor of $(n!)^3$
+determines $D_n$ at most modulo $2^{v_2(n!)+v_2(n)}$. The dotted line shows Berndsen's bound, and the stars show
+the exact exponents at $n=8$ and $n=10$, from the computed $D_8$ and $D_{10}$. The exponent axis is logarithmic: at $n=8$ the three bounds are $13$, $10$ and $3$, and the exact exponent is $17$. At $n=26$, the smallest order at which
+the conjecture is open, we prove that $2^{181}$ divides $D_{26}$, while a congruence sees at most $2^{24}$ and $2^{10}$ was
+known.}
+\label{fig:twoadic}
+\end{figure}
+
+\begin{theorem}\label{thm:quadratic}
+Let $n\ge2$ be even.
+\begin{enumerate}
+\item[(a)] For every prime $q$, $v_q(\Delta_n)\ge v_q((n-1)!)+\sum_{N=1}^{n-1}f_q(n,N)$.
+\item[(b)] $v_2(\Delta_n)\ge v_2((n-1)!)+n^2/4$.
+\item[(c)] If $q=2$ and $n\ge8$, or if $q$ is an odd prime with $3q\le n$, then $v_q(\Delta_n)\ge3v_q(n!)$; that is,
+the natural modulus $M_q(n)$ divides $D_n$.
+\end{enumerate}
+\end{theorem}
+
+Part (c) is Theorem~\ref{thm:B} for $q=2$ and for the odd primes $q\le n/3$. For $q=2$ the right side of (a) is
+$1,6,13,24,37$ at $n=2,4,6,8,10$, while the true values of $v_2(\Delta_n)$, from the computed values of
+$D_n$ \cite{SW12,Ber12}, are $1,6,15,28,48$.
+
+\begin{proof}
+(a) By Proposition~\ref{prop:identity}, $\Delta_n=\pm(n-1)!\,j(J+I)$. Here $J+I$ (of size $n-1$) is the matrix of an
+$n$-regular multidigraph with all entries at least $1$. Proposition~\ref{prop:quad-ind} with $N=n-1$ gives (a).
+
+(b) For $m\ge1$, $v_2(m!)\ge\lfloor m/2\rfloor\ge(m-1)/2$. Hence $f_2(n,N)\ge(n-N)/2$, and since $f_2(n,N)$ is an integer,
+$f_2(n,N)\ge\lceil(n-N)/2\rceil$. For even $n$,
+$\sum_{N=1}^{n-1}\lceil(n-N)/2\rceil=\sum_{i=1}^{n-1}\lceil i/2\rceil=2\binom{n/2}{2}+\frac n2=\frac{n^2}{4}$.
+
+(c) By \eqref{eq:normal} the two statements in (c) are equivalent. We prove the first. As $f_q(n,1)=v_q(n!)$ and
+$v_q((n-1)!)=v_q(n!)-v_q(n)$, part (a) shows that it suffices to prove
+\begin{equation}\label{eq:Qbound}
+Q:=\sum_{N=2}^{n-1}f_q(n,N)\ \ge\ v_q(n!)+v_q(n).
+\end{equation}
+For $m\ge0$, $v_q(m!)\ge\lfloor m/q\rfloor\ge(m-q+1)/q$, so $f_q(n,N)\ge\lceil(n-N(q-1))/q\rceil$.
+
+\emph{The prime $q=2$, $n\ge8$.} Here $Q\ge\sum_{i=1}^{n-2}\lceil i/2\rceil=n^2/4-n/2$, while $v_2(n!)\le n-1$ and
+$v_2(n)\le n/2$. Finally, $n^2/4-n/2\ge(n-1)+n/2$, because $n^2-8n+4\ge0$ for $n\ge8$.
+
+\emph{Odd primes $q$ with $3q\le n$.} Write $n=aq+b$ with $0\le b<q$, so that $3\le a\le n/3$. For $2\le N\le a$,
+\[
+\Bigl\lceil\frac{n-N(q-1)}{q}\Bigr\rceil=\Bigl\lceil a-N+\frac{b+N}{q}\Bigr\rceil\ge a-N+1,
+\]
+so $Q\ge\sum_{N=2}^a(a-N+1)=a(a-1)/2$ (the terms with $N>a$ are at least $0$). We now compare this with $v_q(n!)+v_q(n)$ in three cases.
+\begin{itemize}
+\item If $a<q$, then $n<q^2$, $v_q(n!)=a$, and $v_q(n)\le1$, with equality only if $b=0$. For $a\ge4$,
+$a(a-1)/2\ge a+1$. For $a=3$, $b\ne0$ because $n$ is even and $3q$ is odd. Thus $v_q(n)=0$ and $a(a-1)/2=3=v_q(n!)$.
+\item If $a\ge q$, then $v_q(n!)=a+v_q(a!)\le a+(a-1)/2$ by Legendre's formula, and $v_q(n)<1+\log_q(a+1)\le1+\log_3(a+1)$, because
+$n<(a+1)q$. For $a\ge5$, $a(a-1)/2-a-(a-1)/2-1=(a^2-4a-1)/2>\log_3(a+1)$: this holds at $a=5$, and from $a$ to $a+1$ the left side
+grows by $(2a-3)/2\ge7/2$, while the right side grows by less than $1$.
+\item The remaining cases have $q\le a\le4$, so $q=3$, $a\in\{3,4\}$, and $n\in\{10,12,14\}$. There the bounds
+$f_3(n,N)\ge\lceil(n-2N)/3\rceil$ and $f_3(n,N)\ge0$ give $Q\ge5,8,12$, against $v_3(n!)+v_3(n)=4,6,5$.
+\end{itemize}
+In all cases \eqref{eq:Qbound} holds.
+\end{proof}
+
+The bound $Q\ge a(a-1)/2$ in the proof of (c) uses only $n=aq+b$ with $0\le b<q$. It therefore holds for every prime $q$
+and every even $n$, with $a=\lfloor n/q\rfloor$ (the sum is empty when $a\le1$). With $f_q(n,1)=v_q(n!)$ it gives the
+following.
+
+\begin{corollary}\label{cor:floor}
+For every prime $q$ and every even $n$, with $a=\lfloor n/q\rfloor$,
+\[
+v_q(\Delta_n)\ge v_q\bigl(n!\,(n-1)!\bigr)+\frac{a(a-1)}2 ,
+\]
+which is quadratic in $n$ for every fixed prime $q$.
+\end{corollary}
+
+Figure~\ref{fig:twoadic} compares the bound (a) for $q=2$ with the natural modulus and with Berndsen's bound.

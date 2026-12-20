@@ -1,0 +1,98 @@
+\section{The odd primes \texorpdfstring{$q$}{q} with \texorpdfstring{$n/3<q<n/2$}{n/3<q<n/2}}\label{sec:sylow}
+
+Let $q$ be an odd prime with $2q<n<3q$. Then $v_q(n!)=v_q((n-1)!)=2$ and $q\nmid n$. The natural modulus is therefore
+$M_q(n)=q^2$. By Proposition~\ref{prop:identity} we need $v_q(j(J+I))\ge4$, with $J+I$ of size $n-1$. For $n=3q-1$,
+Theorem~\ref{thm:quadratic}(a) already gives $v_q(\Delta_n)\ge7$, more than needed (there $v_q((n-1)!)=f_q(n,1)=f_q(n,2)=2$ and
+$f_q(n,3)\ge1$). For $2q<n\le3q-3$, which occurs only for $q\ge5$, vertex removal gives only $v_q(j(J+I))\ge3$
+(Lemma~\ref{lem:three} below). We therefore remove all but $2q$ of the vertices at once and use the symmetries of the
+remaining $2q$ vertices.
+
+For a vertex set $V=S\sqcup T$ of $H$, an \emph{exit} is an arc from $S$ to $T$ and an \emph{entry} is an arc from $T$
+to $S$.
+
+\begin{lemma}\label{lem:quad-split}
+Let $H$ be $d$-regular on $V=S\sqcup T$ with $S\ne\emptyset$. Then $j(H;x)=\sum_{\pi_T}x^{\cyc_T}j(H_{\pi_T};x)$, the sum
+over the families $\pi_T$ of transitions at the vertices of $T$. Here $\cyc_T$ is the number of closed trails inside $T$,
+and $H_{\pi_T}$ is the $d$-regular multidigraph on $S$ formed by the arcs inside $S$ and, for each exit $e$, a virtual
+arc from the tail of $e$ to the head of the entry that ends the walk from $e$ by $\pi_T$. Its matrix is $M_S+R$, where
+$M_S$ is the restriction of $M$ to $S$, row $u$ of $R$ sums to the number of exits from $u$, and column $v$ of $R$ sums
+to the number of entries into $v$.
+\end{lemma}
+
+\begin{proof}
+From an exit $a_0$, put $a_{i+1}=\pi_{\mathrm{head}(a_i)}(a_i)$ as long as $a_i$ ends in $T$. This step is injective,
+and its values start in $T$. Suppose that $a_i=a_l$ with $i<l$ is the first repetition. Then $i=0$, since otherwise
+$a_{i-1}=a_{l-1}$. But $a_l$ starts in $T$ and $a_0$ in $S$. Thus the arcs of the walk are distinct, and the walk stops
+at an entry. By the same injectivity two walks cannot reach the same entry. By $d$-regularity there are as many
+entries as exits, so the walks pair the exits with the entries bijectively. An arc inside $T$ lies on such a walk or on a
+closed trail that never meets $S$. Therefore $\cyc_T$ depends only on $\pi_T$. A closed trail that meets $S$ becomes, after
+its walks through $T$ are contracted to virtual arcs, one closed trail of $H_{\pi_T}$. The transitions at the vertices of
+$S$ are the same objects in $H$ and in $H_{\pi_T}$. Summing over them and over $\pi_T$ gives the claim.
+\end{proof}
+
+Lemma~\ref{lem:quad-split} is the vertex recursion behind \eqref{eq:elim}, applied to all the vertices of $T$ at once.
+
+\begin{remark}\label{rem:aut}
+An \emph{automorphism} $g$ of $H$ is a permutation of the arcs that comes from a permutation of the vertices and
+preserves tails and heads. If $g(T)=T$, it acts on the families $\pi_T$ by $(g\pi_T)_{gw}(ge)=g(\pi_{T,w}(e))$. The walks
+of $g\pi_T$ are the $g$-images of those of $\pi_T$. So $\cyc_T$ is constant on orbits. Moreover $g$ maps $H_{\pi_T}$
+onto $H_{g\pi_T}$ (the virtual arc of an exit $e$ goes to the virtual arc of $ge$). Therefore $j(H_{\pi_T};x)$ is constant
+on orbits, and if $g\pi_T=\pi_T$, then $g$ is an automorphism of $H_{\pi_T}$.
+\end{remark}
+
+\begin{lemma}\label{lem:three}
+Let $q$ be a prime and $n>2q$. If $H$ is $n$-regular on at least two vertices, with all $M_{uv}\ge1$, then
+$v_q(j(M))\ge3$.
+\end{lemma}
+
+\begin{proof}
+Here $f_q(n,1)=v_q(n!)\ge2$. Also $f_q(n,2)\ge1$, because two parts smaller than $q$ sum to at most $2q-2<n$. Now we
+apply Proposition~\ref{prop:quad-ind}.
+\end{proof}
+
+\begin{lemma}\label{lem:quad-S}
+Let $q$ be an odd prime and $n>2q$. Let $H$ be $n$-regular on $S_0\sqcup S_1$, $|S_0|=|S_1|=q$, with all
+$M_{uv}\ge1$ and $M_{ab}=1$ for $a\in S_0$, $b\in S_1$, and let $g$ be an automorphism of $H$ of order $q$ that is a
+$q$-cycle on $S_1$ and fixes $S_0$ pointwise. Then $v_q(j(M))\ge4$.
+\end{lemma}
+
+\begin{proof}
+We apply Lemma~\ref{lem:quad-split} with $(S,T)=(S_0,S_1)$ at $x=-n$ and group the families $\pi_{S_1}$ into
+$\langle g\rangle$-orbits, of size $q$ or $1$. An orbit of size $q$ contributes $q$ times $(-n)^{\cyc_{S_1}}
+j(H_{\pi_{S_1}};-n)$. Here $H_{\pi_{S_1}}$ lives on the $q\ge3$ vertices of $S_0$ with all entries at least $1$. By
+Lemma~\ref{lem:three}, the contribution of such an orbit is therefore divisible by $q^{1+3}$.
+
+Now let $g\pi_{S_1}=\pi_{S_1}$, and let $a\in S_0$. The exits from $a$ are the $q$ arcs $a\to b$, $b\in S_1$. The
+$g$-image of the walk from $a\to b$ is the walk of $\pi_{S_1}$ from $g(a\to b)=(a\to gb)$, the only arc from $a$ to $gb$.
+This walk ends at the $g$-image of the last arc $b'\to a'$ of the first walk, that is, at the vertex $ga'=a'$. As $g$ is transitive on
+$S_1$, the $q$ walks from $a$ all end at one vertex $w\in S_0$. So column $w$ of the matrix of $H_{\pi_{S_1}}$ has an
+entry at least $q+1$, and Corollary~\ref{cor:quad-elim} at $w$ gains a factor $q$. On the remaining $q-1\ge2$ vertices,
+every $M'+R$ is $n$-regular with all entries at least $1$, as in the proof of Proposition~\ref{prop:quad-ind}. There
+Lemma~\ref{lem:three} gives $v_q\ge3$. Hence $v_q(j(H_{\pi_{S_1}}))\ge1+3$, and the contribution of every orbit is
+divisible by $q^4$.
+\end{proof}
+
+\begin{theorem}\label{thm:quad-P}
+Let $q$ be an odd prime and $n$ an even integer with $2q<n<3q$. Then $q^2$ divides $D_n$. As $v_q(n!)=2$ and $q\nmid n$,
+this is $M_q(n)\mid D_n$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:normal} and $v_q(n!\,(n-1)!)=4$ we need $v_q(\Delta_n)\ge6$. By Proposition~\ref{prop:identity},
+$\Delta_n=\pm(n-1)!\,j(J+I)$ with $J+I$ of size $n-1$. So it suffices to show $v_q(j(J+I))\ge4$. We write the $n-1$ vertices as
+$S\sqcup T$ with $|S|=2q$ and $|T|=t=n-1-2q$. As $n$ is even, $1\le t\le q-2$. By Lemma~\ref{lem:quad-split},
+$j(J+I)=\sum_{\pi_T}(-n)^{\cyc_T}j(H_{\pi_T};-n)$, where $H_{\pi_T}$ has the matrix $J+I+R$ of size $2q$, with all line
+sums of $R$ equal to $t$.
+
+The group $G=\Sym(S)$ acts on the multidigraph of $J+I$ (loop number $i$ at $v$ goes to loop number $i$ at $gv$) and fixes
+$T$ pointwise. We group the families $\pi_T$ into $G$-orbits. An orbit has size $(2q)!/|\Stab(\pi_T)|$, where
+$v_q((2q)!)=2$. If $v_q|\Stab(\pi_T)|\le1$, the orbit size is divisible by $q$. By Lemma~\ref{lem:three}, the contribution of the orbit is then
+divisible by $q^{1+3}$. Otherwise $\Stab(\pi_T)$ contains a Sylow $q$-subgroup of $\Sym(S)$, which is
+generated by two disjoint $q$-cycles. In particular it contains a $q$-cycle $g$ with support $S_1$ that fixes
+$S_0=S\setminus S_1$ pointwise. As $g$ fixes $\pi_T$, it is an automorphism of $H_{\pi_T}$ (Remark~\ref{rem:aut}), of order $q$
+as $g^q=1$ and $g\ne1$.
+Consequently $R_{a,gb}=R_{ga,gb}=R_{a,b}$ for $a\in S_0$ and $b\in S_1$. Thus row $a$ of $R$ is constant on $S_1$, and
+$qR_{a,b}\le t<q$ gives $R_{a,b}=0$. So $H_{\pi_T}$ has exactly one arc $a\to b$ for $a\in S_0$, $b\in S_1$.
+Lemma~\ref{lem:quad-S} then gives $v_q\ge4$. As the contribution of every orbit is divisible by $q^4$, we obtain
+$v_q(j(J+I))\ge4$.
+\end{proof}

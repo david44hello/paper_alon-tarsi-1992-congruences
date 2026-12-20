@@ -1,0 +1,730 @@
+\section{The prime \texorpdfstring{$q=n/2$}{q=n/2}}\label{sec:twoq}
+
+In this section $q$ is an odd prime and $n=2q$. We prove:
+
+\begin{theorem}\label{thm:twoq}
+For every odd prime $q$, $q^2$ divides $D_{2q}$, and for every prime $q\ge5$, $q^3$ divides $D_{2q}$.
+\end{theorem}
+
+Here $v_q(n!)=2$ and $v_q(n)=1$, so the natural modulus is $M_q(2q)=q^3$. Theorem~\ref{thm:B} assumes $n\ge8$, so
+there $q\ge5$, and Theorem~\ref{thm:twoq} is Theorem~\ref{thm:B} for $q=n/2$. Before this paper, $q\mid D_{2q}$ was known
+for every odd prime $q$ \cite[Theorem~3.5]{SW12}, and the full statement for $q=3,5$ followed from the computed values
+of $D_6$ and $D_{10}$ \cite{SW12,Ber12}. Since $v_q(n!\,(n-1)!)=3$, we need $\Delta_n$ modulo $q^6$. The arguments of Sections~\ref{sec:quadratic}
+and~\ref{sec:sylow} do not supply the required additional $q$-divisibility when $n=2q$: Theorem~\ref{thm:quadratic}(a)
+gives only $v_q(\Delta_{2q})\ge1+2+1=4$. Meanwhile, the grouping in Section~\ref{sec:sylow} needs $2q$ vertices,
+whereas the matrix $J+I$ of Proposition~\ref{prop:identity} has only $2q-1$. We therefore follow Drisko's method.
+The proof proceeds from M\"obius reduction (Section~\ref{ss:mobius}) to the rank-two and rank-three terms
+(Section~\ref{ss:ranktwo}), then to rank-one strata (Section~\ref{ss:rankone}), layers and traces
+(Section~\ref{ss:layers}), and their evaluation modulo $q$ (Section~\ref{ss:eval}).
+
+A Sylow $q$-subgroup
+$P\cong\F_q^6$ of $S_n^3$ acts on the Latin squares, and a M\"obius inversion over its subgroups expresses $\Delta_n$
+modulo $q^6$ through the signed numbers $S(H)$ of squares fixed by the subgroups $H$ of rank $1$, $2$ and $3$
+(Section~\ref{ss:mobius}). Many of these numbers vanish (Lemma~\ref{lem:vanish}(i)). The subgroups of rank three
+contribute a multiple of $q^6$, and the sum over rank two, which we compute in closed form, is divisible by $q^5$ and
+therefore contributes a multiple of $q^6$ (Section~\ref{ss:ranktwo}).
+
+Only the rank-one sum can contribute modulo $q^6$ after the rank-two and rank-three terms are removed. Individual
+rank-one subgroups contribute multiples of $q^4$, so to determine their sum modulo $q^6$ we must retain cancellation
+across subgroups. Their fixed squares split into \emph{strata}. The homogeneous strata and the squares fixed by the
+subgroups that fix every symbol together contribute a multiple of $q^6$, by Wilson's theorem, Babbage's congruence and
+a congruence for complete maps, while the mixed strata form orbits of size $q^5$ (Section~\ref{ss:rankone}).
+
+The
+signed numbers of these orbits turn out to be traces of products of matrices built from the coefficients of minors of
+a generic circulant matrix (Section~\ref{ss:layers}), and we compute these traces modulo $q$ in a basis in which every
+circulant matrix is triangular (Section~\ref{ss:eval}). The result is
+$\Delta_{2q}\equiv q^5\sum_{m=1}^{q-1}m^{-2}\pmod{q^6}$, and the sum vanishes modulo $q$ for $q\ge5$.
+
+\subsection{The M\"obius reduction}\label{ss:mobius}
+
+\begin{lemma}\label{lem:mobius}
+Let a finite $q$-group $G$ act on a finite set $\mathcal X$, with a $G$-invariant sign $\eps:\mathcal X\to\{\pm1\}$. For
+$H\le G$ put $S_{\mathcal X}(H)=\sum\eps(x)$, the sum over the $x\in\mathcal X$ fixed by every element of $H$. Then
+\[
+  \sum_{x\in\mathcal X}\eps(x)\ \equiv\ -\!\!\sum_{\substack{1\neq H\le G\\ \text{elementary abelian}}}\!\!(-1)^{r(H)}\,
+  q^{\binom{r(H)}{2}}\,S_{\mathcal X}(H) \pmod{|G|},
+\]
+where $r(H)$ is the rank of $H$.
+\end{lemma}
+
+\begin{proof}
+A free $G$-orbit has $|G|$ points of the same sign. The free points therefore contribute a multiple of $|G|$. For the
+other points we use the M\"obius function $\mu$ of the subgroup lattice of $G$. It satisfies $\sum_{H\le K}\mu(1,H)=[K=1]$
+for every $K\le G$, and therefore
+\[
+\sum_{1\ne H\le G}\mu(1,H)\,S_{\mathcal X}(H)=\sum_{x\in\mathcal X}\eps(x)\sum_{1\ne H\le\Stab(x)}\mu(1,H)
+=-\sum_{x:\,\Stab(x)\ne1}\eps(x).
+\]
+For a $q$-group, $\mu(1,H)=(-1)^rq^{\binom r2}$ if $H$ is elementary abelian of rank $r$, and $\mu(1,H)=0$ otherwise
+(P.~Hall \cite{Hal36}). Adding the free points, which contribute a multiple of $|G|$, gives the lemma.
+\end{proof}
+
+\emph{The Sylow subgroup.} We index the rows, the columns and the symbols each by $\{0,1\}\times\F_q$, identified with
+$[n]$ in the same way for all three, and call the sets $\{a\}\times\F_q$ \emph{blocks}. In particular, the symbol
+blocks are $\Sigma_c=\{c\}\times\F_q$, $c\in\{0,1\}$. The group $P=\F_q^6$ of elements $g=(u_0,u_1;v_0,v_1;w_0,w_1)$ acts on
+Latin squares by translating within the blocks:
+\[
+(gL)\bigl((a,x+u_a),(b,y+v_b)\bigr)=g_\Sigma\bigl(L((a,x),(b,y))\bigr),\qquad g_\Sigma(c,z)=(c,z+w_c).
+\]
+Since $v_q(n!)=2$, $P$ is a Sylow $q$-subgroup of $S_n^3$, and it preserves $\eps$ by \eqref{eq:isotopy}. For $H\le P$
+let $\Fix(H)$ be the set of Latin squares fixed by $H$ and $S(H)=\sum_{L\in\Fix(H)}\eps(L)$, which is $S_{\mathcal X}(H)$ of
+Lemma~\ref{lem:mobius} for $\mathcal X$ the set of all Latin squares and $G=P$. The coordinates $u_a,v_b,w_c$ restrict
+to linear forms $\alpha_a,\beta_b,\gamma_c$ on $H$, its row, column and symbol \emph{characters} (in this section
+$\gamma_c$ is a character, not the column permutation of Section~\ref{sec:notation}). A block is fixed
+pointwise by $H$ if its character is $0$; otherwise it is one $H$-orbit, and we call it \emph{moving}. For a symbol $(c,z)$ we call $z\in\F_q$ its
+\emph{phase}.
+
+\begin{lemma}\label{lem:orbred}
+A subgroup of $P$ that fixes a Latin square has rank at most $3$, and
+\[
+\Delta_{2q}\equiv \sum_{r(H)=1}S(H)-q\sum_{r(H)=2}S(H)+q^3\sum_{r(H)=3}S(H)\pmod{q^6}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal K$ be the kernel of the projection $(\sigma_1,\sigma_2,\sigma_3)\mapsto\sigma_1$ on the autotopism group
+$\mathrm{Atp}(L)$ of a Latin square $L$. If $(1,\sigma_2,\sigma_3)\in\mathcal K$ and $\sigma_2(j)=j$ for some column $j$,
+then $\sigma_3$ fixes every symbol of column $j$. Thus $\sigma_3=1$, and then $\sigma_2=1$. Hence $\mathcal K$ acts
+semiregularly on the columns, and $|\mathcal K|$ divides $n$. Consequently $|\mathrm{Atp}(L)|$ divides $n!\cdot n$, and
+$v_q|\mathrm{Atp}(L)|\le v_q(n!)+v_q(n)=3$: the elementary abelian group $\mathrm{Atp}(L)\cap P$ has rank at most
+$3$, and the subgroups of rank at least $4$ fix no square. The congruence is now Lemma~\ref{lem:mobius}, whose
+coefficients $-(-1)^rq^{\binom r2}$ are $1,-q,q^3$ for $r=1,2,3$.
+\end{proof}
+
+\subsection{Signs and complete maps}\label{ss:signs}
+
+The sign of a bijection between two ordered sets of the same size is the sign of the permutation obtained from the
+order-preserving identifications. Signs multiply under composition. We order $\F_q$ as $0<1<\dots<q-1$ and list every
+subset in increasing order. If $X=X_1\sqcup X_2$ is ordered with $X_1$ first and $f:X\to Y$ maps $X_i$ onto $Y_i$, then
+$\sgn f=\theta(Y_1,Y_2)\sgn(f|_{X_1})\sgn(f|_{X_2})$, where $\theta(Y_1,Y_2)$ is the sign of the list ``$Y_1$, then
+$Y_2$'' relative to the order of $Y$. Put $\theta(I)=\theta(I,I^c)$ for $I\subseteq\F_q$. As $|I|\,|I^c|$ is even,
+$\theta(I)=\theta(I^c,I)=\theta(I^c)$. Counting inversions, we find $\theta(I)=(-1)^{\iota(I)-\binom{|I|}2}$, where $\iota(I)$
+is the sum of the representatives of the elements of $I$ in $\{0,\dots,q-1\}$. Let $\chi$ be the Legendre symbol modulo
+$q$, with $\chi(0)=0$.
+
+\begin{lemma}\label{lem:signs}
+Let $H\le P$ and $L\in\Fix(H)$.
+\begin{enumerate}
+\item[(a)] Rows of $L$ in one $H$-orbit have equal signs, and so do columns. Therefore $\eps(L)$ is the product of the signs of
+one row per row orbit and one column per column orbit (every $H$-orbit has $1$ or $q$ elements, an odd number).
+\item[(b)] A permutation $(b,y)\mapsto(\varpi(b),\phi_b(y))$ of $\{0,1\}\times\F_q$ has sign
+$(-1)^{[\varpi\ne\mathrm{id}]}\sgn\phi_0\sgn\phi_1$. On $\F_q$, translations are even and $y\mapsto\lambda y$ has sign
+$\chi(\lambda)$.
+\item[(c)] Interchanging the two blocks of one coordinate (rows, columns or symbols), or rescaling a block by
+$(a,x)\mapsto(a,\lambda x)$, is an isotopy $\psi$ that normalizes $P$, and $L\mapsto\psi L$ is a sign-preserving bijection
+$\Fix(H)\to\Fix(\psi H\psi^{-1})$. Transposing a square keeps $\eps$ and maps $\Fix(H)$ onto $\Fix(H^T)$, where $H^T$ is
+$H$ with its row and column components exchanged.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\sigma\in H$. As $\sigma L=L$, row $\sigma_1(i)$ of $L$ is $\sigma_3\circ(\text{row }i)\circ\sigma_2^{-1}$,
+and $\sigma_2,\sigma_3$ are products of $q$-cycles, hence even. (b) A block interchange is a product of $q$
+transpositions, an odd number. The rest is Zolotarev's lemma \cite{Zol72}. (c) Conjugation by $\psi$ maps block
+translations to block translations, and $\psi$ preserves $\eps$ by \eqref{eq:isotopy}. Transposition exchanges the rows
+and the columns and therefore keeps $\eps$.
+\end{proof}
+
+A \emph{complete map} of $\F_q$ is a map $h:\F_q\to\F_q$ such that $h$ and $h-\mathrm{id}$ are both bijections (in the usual terms, $h$ is an
+orthomorphism of $\F_q$ and $h-\mathrm{id}$ a complete mapping). Put
+$\tau_q=\sum_h\sgn(h)\sgn(h-\mathrm{id})$, the sum over all complete maps, and let $t_q$ be the same sum over the
+normalized ones, those with $h(0)=0$.
+
+\begin{lemma}\label{lem:complete}
+$\tau_q=q\,t_q$ and $t_q\equiv-1\pmod q$. For $\delta\ne0$, the sum of $\sgn(h)\sgn(h-\delta\,\mathrm{id})$ over all
+$h$ for which $h$ and $h-\delta\,\mathrm{id}$ are bijections is also $\tau_q$.
+\end{lemma}
+
+\begin{proof}
+We use the classical identity
+\begin{equation}\label{eq:jacobsthal}
+ \textstyle\sum_{x\in\F_q}\chi\bigl(x(x+c)\bigr)=-1\qquad(c\ne0),
+\end{equation}
+which holds because $\chi(x(x+c))=\chi(1+c/x)$ for $x\ne0$ while $1+c/x$ runs over $\F_q\setminus\{1\}$. The group
+$\F_q^2$ acts on complete maps by $h\mapsto h(\cdot-a)+b$, keeping both signs. Its subgroup $\{0\}\times\F_q$ acts
+freely, and exactly one of its elements makes $h(0)=0$. This gives $\tau_q=q\,t_q$. If $(a,b)\ne0$ fixes $h$, then $a\ne0$ and
+$h(x+a)=h(x)+b$ for all $x$, and then $h(x)=\lambda x+e$ with $\lambda=b/a\notin\{0,1\}$. The complete maps that are not
+affine therefore form orbits of size $q^2$, while for each $\lambda\notin\{0,1\}$ the maps $\lambda x+e$ form one orbit of
+size $q$ and sign $\chi(\lambda(\lambda-1))$, by Lemma~\ref{lem:signs}(b). With \eqref{eq:jacobsthal} this gives
+$\tau_q\equiv q\sum_\lambda\chi(\lambda(\lambda-1))=-q\pmod{q^2}$, and dividing by $q$ gives $t_q\equiv-1\pmod q$. For the
+last statement, writing $h=\delta h_1$ gives $\sgn(h)\sgn(h-\delta\,\mathrm{id})=\chi(\delta)^2\sgn(h_1)\sgn(h_1-\mathrm{id})$.
+\end{proof}
+
+\subsection{Vanishing, and the ranks two and three}\label{ss:ranktwo}
+
+\begin{lemma}\label{lem:vanish}
+\textup{(i)} If a nontrivial subgroup $H\le P$ fixes some column (or some row), that is, every element of $H$ fixes it,
+then $S(H)=0$. In particular, among the subgroups of rank one only those that move both row blocks and both column blocks
+contribute.
+\textup{(ii)} If $r(H)=3$, then $P/H$ acts freely on $\Fix(H)$, so $q^3\mid S(H)$.
+\textup{(iii)} At rank two,
+\[
+  \sum_{r(H)=2}S(H)=2q^4(q-1)^5(q-2)(q+1)-8q^3(q-1)^5\tau_q+4q^2(q-1)^4(q!)^2 ,
+\]
+and $q^5$ divides it.
+\end{lemma}
+
+\begin{proof}[Proof of \textup{(i)} and \textup{(ii)}]
+(i) If $H$ fixes column $j$, it fixes the $q$ columns of the block that contains $j$. If the row part of $H$ is
+trivial, then a fixed square would have an autotopism $(1,\sigma_2,\sigma_3)\ne1$ with $\sigma_2(j)=j$. As in the proof
+of Lemma~\ref{lem:orbred}, this forces $\sigma_3=1$ and $\sigma_2=1$. So $\Fix(H)$ is empty. Otherwise $H$ moves a row
+block $U$, which is then one $H$-orbit of size $q$. For each column $k$ of the block of $j$, the set $L(U,k)$ of symbols
+in the rows of $U$ is one symbol orbit, of size $q$. There are at most $2$ such orbits and $q\ge3$ columns. So there
+is a first pair of columns $k_1<k_2$ in the block with $L(U,k_1)=L(U,k_2)$. We exchange the entries of columns $k_1$ and
+$k_2$ in the rows of $U$. The exchange gives a Latin square, commutes with $H$ ($H$ fixes $k_1,k_2$ and maps $U$ to itself) and
+keeps every set $L(U,k)$. It is therefore an involution of $\Fix(H)$. Being a partial column switch of odd length $q$, it
+changes the sign \cite[Lemma~1.11]{SW12}: each of the $q$ rows of $U$ changes by a transposition, while columns
+$k_1,k_2$ change by mutually inverse permutations of their common set of symbols
+(compare \cite[proof of Theorem~3.8]{SW12}). Hence $S(H)=0$. A fixed row is handled in the same way, with rows and columns exchanged
+(Lemma~\ref{lem:signs}(c)). A subgroup $\langle g\rangle$ of rank one with some $u_a=0$ or $v_b=0$ fixes a whole row
+block or column block.
+
+(ii) For $L\in\Fix(H)$, $\Stab_P(L)\supseteq H$ has rank at most $3$ by Lemma~\ref{lem:orbred} and therefore equals $H$.
+Since $P$ is abelian, $P$ permutes $\Fix(H)$, and the quotient $P/H$, of order $q^3$, acts freely on $\Fix(H)$,
+preserving $\eps$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(iii)}]
+Let $r(H)=2$. We distinguish row/column character-span dimensions $(1,1)$, $(2,1)$, $(1,2)$ and $(2,2)$.
+In the $(2,2)$ case, express the column characters $\beta_0,\beta_1$ in the row-character basis $\alpha_0,\alpha_1$.
+The resulting invertible $2\times2$ matrix is monomial, has exactly one zero entry, or has no zero entry.
+For each case, $R_*$ denotes the sum of $S(H)$ over its subgroups: the first three give $R_{11}$, $R_{21}$ and $R_{12}$,
+and the three matrix types give $R_{\mathrm{mon}}$, $R_{\mathrm{one}}$ and $R_{\mathrm{full}}$.
+By (i) we may assume that all row and column characters are
+nonzero. Then $\eps(L)$ is the product of the
+signs of the rows $(0,0),(1,0)$ and the columns $(0,0),(1,0)$ (Lemma~\ref{lem:signs}(a)). If two of the six characters
+form a basis of the dual space $H^*$, then $H$ is the graph of a linear map. We count the subgroups $H$ by the
+coordinates of the other four characters in that basis: each choice of these coordinates gives exactly one $H$. Block
+interchanges and rescalings of
+rows and columns (Lemma~\ref{lem:signs}(c)) map the subgroups with given row and column characters bijectively onto those
+with normalized ones, preserving $S(H)$ and permuting the symbol characters. In each case we count the original
+row and column character choices before using a normalized representative to calculate their contribution.
+These multiplicities and signed filling sums are collected in the table at the end of this proof, with $R_{21}$ and $R_{12}$ combined.
+Normalization does not identify those subgroups in the sum: their multiplicity is retained, and the symbol
+characters are summed over their transported choices. Two facts hold for
+every $L\in\Fix(H)$.
+
+\emph{Fact 1.} No element $g\ne1$ of $H$ fixes all columns and a row: its symbol component would fix the symbols of that
+row, hence all symbols, and then $g=1$. Likewise no $g\ne1$ fixes all rows and a column.
+
+\emph{Fact 2.} If $\alpha_a,\beta_b$ are independent, $H$ acts simply transitively on the cells of the block $(a,b)$,
+and $L((a,x),(b,y))=(c,z+\lambda x+\mu y)$, with $x,y$ measured from a base cell and $\gamma_c=\lambda\alpha_a+\mu\beta_b$.
+The block is \emph{Latin} (no symbol repeats in a row or a column of it) if and only if $\lambda\mu\ne0$. Every filling of this form is fixed by $H$. We call $(\lambda,\mu)$ the
+\emph{slopes} of the block. Suppose that all four blocks are of this kind. Each fills every row and column of its block
+with an entire symbol block. Adjacent blocks must use different symbol blocks to avoid a repeated symbol in a row or column.
+Thus they form a checkerboard: $00,11$ use one symbol block and $01,10$ the other.
+Moreover, exactly one of the rows $(0,0),(1,0)$ and exactly one of the columns carry a
+block interchange. Lemma~\ref{lem:signs}(b) therefore gives
+\begin{equation}\label{eq:affinesign}
+  \eps(L)=\textstyle\prod_{a,b}\chi(\lambda_{ab}\mu_{ab}).
+\end{equation}
+
+\emph{Rows and columns each span a line.} We count these subgroups $H$ and
+their fixed squares. If $\alpha_0,\beta_0$ are dependent, some
+$g\ne1$ fixes all rows and columns, and then $\Fix(H)=\emptyset$ by Fact~1. Otherwise, in the basis $\alpha_0,\beta_0$,
+we write $\alpha_1=r\alpha_0$, $\beta_1=s\beta_0$ and $\gamma_c=\xi_c\alpha_0+\eta_c\beta_0$ ($rs\ne0$). The block $(a,b)$
+then has slopes $(\xi_c/r_a,\eta_c/s_b)$, where $(r_0,r_1)=(1,r)$ and $(s_0,s_1)=(1,s)$. Therefore $\Fix(H)\ne\emptyset$ if
+and only if all $\xi_c\eta_c\ne0$. In that case $\Fix(H)$ has $2q^4$ squares (two layouts, four constants), all
+even, as the product of the slopes is $(\xi_0\xi_1\eta_0\eta_1/(rs))^2$. These $(q-1)^6$ subgroups give
+$R_{11}=2q^4(q-1)^6$.
+
+\emph{Rows span the plane, columns a line.} Now the two row characters are independent and the column
+characters are proportional. In the basis $e=\alpha_0$, $f=\alpha_1$ we write $\beta_0=k_0e+k_1f$ and
+$\beta_1=s\beta_0$. If $k_1=0$ (or $k_0=0$), then $\ker e$ (or $\ker f$) fixes all columns and a row block, and so
+$\Fix(H)=\emptyset$ by Fact~1. For the other $(q-1)^3$ choices, rescale the row blocks and the second column block
+to make $\beta_0=\beta_1=e+f$, using Lemma~\ref{lem:signs}(c). The $(q-1)^3$ original choices remain as a multiplicity. For
+$\gamma_c=\xi_ce+\eta_cf$ the blocks $(0,b)$ and $(1,b)$ have slopes $(\xi_c-\eta_c,\eta_c)$ and $(\eta_c-\xi_c,\xi_c)$.
+Thus $\Fix(H)\ne\emptyset$ if and only if $\xi_c\eta_c(\xi_c-\eta_c)\ne0$ for both $c$. Then
+$S(H)=2q^4\chi(\xi_0\eta_0\xi_1\eta_1)$ by \eqref{eq:affinesign}. Over the admissible $(\xi,\eta)$,
+$\sum\chi(\xi\eta)=-(q-1)$: the sum over all $\xi\eta\ne0$ is $(\sum_\xi\chi(\xi))^2=0$, and the excluded diagonal $\xi=\eta$
+contributes $q-1$. Each of the $(q-1)^3$ choices of $(k_0,k_1,s)$ therefore
+gives $2q^4(-(q-1))^2$. In total $R_{21}=2q^4(q-1)^5$. By transposition, $R_{12}=R_{21}$.
+
+\emph{Both span the plane.} The remaining subgroups have independent row characters and independent column characters.
+We sort them by the matrix that expresses the column characters in the row basis. In the basis $e=\alpha_0$,
+$f=\alpha_1$ we write $\beta_b=k_{b0}e+k_{b1}f$, with $(k_{bj})$ invertible. There are $2(q-1)^2$ monomial matrices,
+$4(q-1)^3$ with exactly one zero entry, and $(q-2)(q-1)^3$ with none.
+
+\emph{The matrix is monomial.} Each column character is a multiple of one row character. We normalize $\beta_0=e$,
+$\beta_1=f$. The blocks $01,10$ are as in Fact~2, and each of them is therefore filled from one symbol block. A row of row block $0$
+meets $01$ in $q$ cells, which hold all of the symbol block of $01$. Its cells in $00$ therefore hold the other symbol block. In
+the same way a column of column block $0$ meets $10$, and the cells of $00$ therefore also avoid the symbol block of $10$. Hence
+$01$ and $10$ use the same symbol block $\Sigma_c$, and $00$ uses the other one, $\Sigma_{c'}$, as does $11$, which shares
+row block $1$ with $10$. In the block $00$ (resp.\ $11$) the cell orbits are the diagonals $y-x=d$,
+and $\ker e$ (resp.\ $\ker f$) fixes every cell, hence every symbol of $\Sigma_{c'}$. So $\gamma_{c'}$ vanishes on $\ker e$ and on $\ker f$,
+which together span $H$, and $\gamma_{c'}=0$. Then $\gamma_c=\xi e+\eta f$
+with $\xi\eta\ne0$, the blocks $01,10$ have slopes $(\xi,\eta),(\eta,\xi)$, and $L((a,x),(a,y))=\phi_{aa}(y-x)$ for
+arbitrary bijections $\phi_{aa}:\F_q\to\Sigma_{c'}$. This gives $q^2(q!)^2$ squares. For their signs, note that a block
+interchange occurs in exactly one of the rows $(0,0),(1,0)$ and in exactly one of the columns $(0,0),(1,0)$. So the two
+rows get opposite factors $(-1)^{[\varpi\ne\mathrm{id}]}$ in Lemma~\ref{lem:signs}(b), and so do the two
+columns. Write the factors for the first row and first column as $\epsilon_r,\epsilon_c\in\{\pm1\}$, respectively.
+The four signs are
+\[
+\begin{aligned}
+ \text{rows }(0,0),(1,0):\quad&
+ \epsilon_r\sgn\phi_{00}\chi(\eta),\qquad
+ -\epsilon_r\sgn\phi_{11}\chi(\xi),\\
+ \text{columns }(0,0),(1,0):\quad&
+ \epsilon_c\chi(-1)\sgn\phi_{00}\chi(\eta),\qquad
+ -\epsilon_c\chi(\xi)\chi(-1)\sgn\phi_{11}.
+\end{aligned}
+\]
+Their product is
+\[
+ \eps(L)=\epsilon_r(-\epsilon_r)\epsilon_c(-\epsilon_c)
+ \bigl(\sgn\phi_{00}\sgn\phi_{11}\chi(-1)\chi(\eta)\chi(\xi)\bigr)^2=1.
+\]
+The two pairs of opposite factors
+multiply to $(-1)(-1)=1$, and every other factor occurs twice. All these squares are therefore even. In total, $2(q-1)^2$
+matrices, $2$ choices of $c'$, $(q-1)^2$ choices of $(\xi,\eta)$ and $q^2(q!)^2$ squares each give
+$R_{\mathrm{mon}}=4q^2(q-1)^4(q!)^2$.
+
+\emph{The matrix has exactly one zero entry.} Here one block is not of the kind in Fact~2: its filling
+is given by a map $h$ for which $h$ and $h-\delta\,\mathrm{id}$ are bijections, as in Lemma~\ref{lem:complete}. We
+normalize $\beta_0=e$, $\beta_1=e+f$. The blocks $01,10,11$ are as in Fact~2, while on the block $00$ we have
+$\alpha_0=\beta_0$. Each of $01,10,11$ is filled from one symbol block. A row of row block $1$ meets $10$ and $11$, and
+a column of column block $1$ meets $01$ and $11$; as each holds every symbol once, $11$ uses a different symbol block
+from $10$ and from $01$. So $01$ and $10$ use one symbol block $\Sigma_c$ and $11$ uses the other, $\Sigma_{c'}$. A row
+of row block $0$ meets $01$ in all of $\Sigma_c$, and its cells in $00$ therefore hold $\Sigma_{c'}$ too. Both symbol blocks are
+moving, because a block as in Fact~2 has a nonzero symbol character. Since $\ker e$ fixes the cells of $00$, $\gamma_{c'}=\delta e$ with $\delta\ne0$.
+Let $\gamma_c=\xi e+\eta f$. Then $L((0,x),(0,y))=(c',\delta x+h(y-x))$, and the block $00$ is Latin if and only if $h$
+and $h_\delta=h-\delta\,\mathrm{id}$ are bijective (the entry in row $x$ of column $y$ has phase $\delta y+h_\delta(y-x)$). The blocks
+$01,10,11$ have slopes $(\xi-\eta,\eta)$, $(\eta,\xi)$ and $(-\delta,\delta)$. They must be Latin, which forces
+$\xi\eta(\xi-\eta)\ne0$, and each of them has one free constant. Again let
+$\epsilon_r,\epsilon_c\in\{\pm1\}$ denote the first row and column block-order factors. Then
+\[
+\begin{aligned}
+ \text{rows }(0,0),(1,0):\quad&
+ \epsilon_r\sgn(h)\chi(\eta),\qquad -\epsilon_r\chi(\xi\delta),\\
+ \text{columns }(0,0),(1,0):\quad&
+ \epsilon_c\sgn(h_\delta)\chi(-1)\chi(\eta),\qquad
+ -\epsilon_c\chi(\xi-\eta)\chi(-\delta).
+\end{aligned}
+\]
+Multiplying these four signs, the block-order factors give $1$, as above, and
+\[
+\begin{aligned}
+ \eps(L)&=\sgn(h)\sgn(h_\delta)
+ \chi\bigl(\eta^2(\xi\delta)(-1)(\xi-\eta)(-\delta)\bigr)\\
+ &=\sgn(h)\sgn(h-\delta\,\mathrm{id})\chi(\xi(\xi-\eta)).
+\end{aligned}
+\]
+Lemma~\ref{lem:complete} gives
+$S(H)=q^3\tau_q\chi(\xi(\xi-\eta))$. With $\eta=t\xi$, $\sum\chi(\xi(\xi-\eta))=(q-1)\sum_{t\ne0,1}\chi(1-t)=-(q-1)$.
+In total, $4(q-1)^3$ matrices, $2$ choices of $c'$, $q-1$ choices of $\delta$ and the sum of $S(H)$ over $(\xi,\eta)$,
+which is $-(q-1)q^3\tau_q$, give $R_{\mathrm{one}}=-8q^3(q-1)^5\tau_q$.
+
+\emph{The matrix has no zero entry.} Here all four blocks are as in Fact~2. Every fixed square is therefore one
+checkerboard of four affine blocks, in one of the two layouts (the blocks $00,11$ use $\Sigma_0$ or $\Sigma_1$), and by
+\eqref{eq:affinesign} the count reduces to a character sum, computed below. The
+ratio $\nu=k_{00}k_{11}/(k_{01}k_{10})\notin\{0,1\}$ is invariant under rescaling, and each $\nu$ comes from $(q-1)^3$
+matrices. We normalize $\beta_0=e+f$, $\beta_1=e+\nu f$. For $\gamma_c=\xi e+\eta f$ the slopes in $00,01,10,11$ are
+$(\xi-\eta,\eta)$, $((\nu\xi-\eta)/\nu,\eta/\nu)$, $(\eta-\xi,\xi)$ and $(\eta-\nu\xi,\xi)$. In either layout
+$\Sigma_c$ contributes $\kappa(\gamma_c)=\chi(-\xi\eta(\xi-\eta)(\nu\xi-\eta))$ to \eqref{eq:affinesign} (on $01,10$ up
+to the square $\nu^{-2}$). Moreover $\kappa(\gamma_0)\kappa(\gamma_1)=0$ if and only if $\Fix(H)=\emptyset$. The
+two checkerboard layouts and the independent sums over the two symbol characters give
+$2q^4\bigl(\sum_{\xi,\eta}\kappa(\xi e+\eta f)\bigr)^2$.
+
+Putting $\eta=t\xi$, we get
+$\sum_{\xi,\eta}\kappa(\xi e+\eta f)=\chi(-1)(q-1)\varrho(\nu)$ with $\varrho(\nu)=\sum_t\chi(t(t-1)(t-\nu))$.
+
+For the full second moment, put $\chi_t=\chi(t(t-1))$. Then
+\[
+\sum_{\nu}\varrho(\nu)^2=\sum_{t,s}\chi_t\chi_s\sum_{\nu}\chi\bigl((t-\nu)(s-\nu)\bigr)
+=q\sum_t\chi_t^2-\Bigl(\sum_t\chi_t\Bigr)^2=q(q-2)-1 .
+\]
+The middle step uses \eqref{eq:jacobsthal}: $\sum_{\nu}\chi((t-\nu)(s-\nu))$ is $q-1$ if $t=s$ and $-1$ otherwise. The
+last step uses $\chi_t^2=1$ for $t\notin\{0,1\}$ and $\sum_t\chi_t=-1$, again by \eqref{eq:jacobsthal}.
+
+To restrict to the admissible ratios, remove $\nu=0,1$. Since
+$\varrho(0)=-\chi(-1)$ and $\varrho(1)=-1$, we have $\sum_{\nu\ne0,1}\varrho(\nu)^2=q^2-2q-3$. In total, $(q-1)^3$
+matrices for each $\nu\notin\{0,1\}$, $2q^4$ squares for each choice of the symbol characters, and the factor
+$(q-1)^2\varrho(\nu)^2$ from the sum over them give
+$R_{\mathrm{full}}=\sum_{\nu\ne0,1}(q-1)^3\,2q^4(q-1)^2\varrho(\nu)^2=2q^4(q-1)^5(q^2-2q-3)$.
+
+The rank-two contributions are summarized in the following table. The middle two columns
+separate the multiplicity of the original row and column characters from the signed sum over symbol characters
+and fillings for one such choice. Thus each contribution is their product. In the last row these products are
+also summed over $\nu\notin\{0,1\}$.
+\begin{center}
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Case & Row/column choices & Symbol/filling sum & Contribution\\
+\midrule
+$R_{11}$ & $(q-1)^2$ & $2q^4(q-1)^4$ & $2q^4(q-1)^6$\\
+$R_{21}+R_{12}$ & $2(q-1)^3$ & $2q^4(q-1)^2$ & $4q^4(q-1)^5$\\
+$R_{\mathrm{mon}}$ & $2(q-1)^2$ & $2q^2(q-1)^2(q!)^2$ & $4q^2(q-1)^4(q!)^2$\\
+$R_{\mathrm{one}}$ & $4(q-1)^3$ & $-2q^3(q-1)^2\tau_q$ & $-8q^3(q-1)^5\tau_q$\\
+$R_{\mathrm{full}}$ & $(q-1)^3$ per $\nu$ & $2q^4(q-1)^2\varrho(\nu)^2$ &
+$\begin{gathered}2q^4(q-1)^5\\{}\cdot(q^2-2q-3)\end{gathered}$\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+The factor $2$ in the second row counts the two disjoint character-span cases: rows span the plane and columns
+a line, or conversely. Transposition makes their signed contributions equal; it does not merge their subgroups.
+The symbol/filling sums include both checkerboard layouts where applicable, and retain the character-sum signs
+and the $q!$ or complete-map factors calculated above.
+
+\emph{Assembly.} We have $R_{11}+2R_{21}+R_{\mathrm{full}}=2q^4(q-1)^5\bigl((q-1)+2+(q^2-2q-3)\bigr)=2q^4(q-1)^5(q-2)(q+1)$,
+and adding $R_{\mathrm{mon}}$ and $R_{\mathrm{one}}$ gives the formula. Each term is divisible by $q^4$. Divided by $q^4$, the
+three terms are congruent modulo $q$ to $4$, $-8$ and $4$, as $\tau_q/q\equiv-1$ and $(q-1)!\equiv-1$. So $q^5$ divides
+the sum. (At $q=3$, $\tau_3=-3$ and the sum is $62208=2^8\,3^5$.)
+\end{proof}
+
+By Lemmas~\ref{lem:orbred} and~\ref{lem:vanish}, $\Delta_{2q}\equiv\sum_{r(H)=1}S(H)\pmod{q^6}$. It remains to sum over
+the subgroups of rank one.
+
+\subsection{Rank one: shapes and strata}\label{ss:rankone}
+
+By Lemma~\ref{lem:vanish}(i), a subgroup $\langle g\rangle$ of rank one contributes only if $u_0,u_1,v_0,v_1\ne0$. Its
+\emph{shape} is $0$, $B$ or $C$ if it has $0$, $1$ or $2$ nonzero symbol coordinates, respectively. Counting generators and dividing by
+$q-1$, there are $(q-1)^3$, $2(q-1)^4$ and $(q-1)^5$ such subgroups of these shapes. Rescaling blocks, and for shape $B$
+interchanging the symbol blocks, conjugates every such subgroup to one generated by
+\[
+\ell_0=(1,1;1,1;0,0),\qquad \ell_B=(1,1;1,1;0,1),\qquad \ell_C=(1,1;1,1;1,1);
+\]
+so $S$ is constant on each shape (Lemma~\ref{lem:signs}(c)).
+
+\emph{Fixed squares of $\ell$.} Let $\ell\in\{\ell_0,\ell_B,\ell_C\}$ and $L\in\Fix(\langle\ell\rangle)$. For each
+block $(a,b)$ and each \emph{offset} $d\in\F_q$ the cells $((a,x),(b,x+d))$ form one orbit. So if
+$L((a,0),(b,d))=(c,z)$, then $L((a,x),(b,x+d))=(c,z+w_cx)$, where $w_c\in\{0,1\}$ is the symbol coordinate of $\ell$. Let
+$O_{ab}$ be the set of offsets $d$ with $L((a,0),(b,d))\in\Sigma_0$. Every row and every column meets $\Sigma_0$ exactly
+$q$ times. Thus $|O_{a0}|+|O_{a1}|=q=|O_{0b}|+|O_{1b}|$, and so $|O_{00}|=|O_{11}|=m$ and $|O_{01}|=|O_{10}|=q-m$ for
+some $m\in\{0,\dots,q\}$. We call any quadruple $O=(O_{00},O_{01};O_{10},O_{11})$ of subsets of $\F_q$ with these sizes a
+\emph{pattern of size $m$}, and $m$ the \emph{stratum} of $L$; the complement $O^c=(O_{ab}^c)$ of a pattern of size $m$ is
+a pattern of size $q-m$. We call the stratum \emph{mixed} if $0<m<q$ and \emph{homogeneous} otherwise. For $\ell_B$, $m$
+is the number of fixed symbols in the block $00$. For $\ell_C$, it is the number of diagonals of the block $00$ that map
+into $\Sigma_0$.
+
+The entries in $\Sigma_c$ sit at the offsets of $E=O$ (for $c=0$) or $E=O^c$ (for $c=1$). If $\Sigma_c$ is moving
+($w_c=1$), then $L((a,x),(b,x+d))=(c,x+h_{ab}(d))$ for maps $h_{ab}:E_{ab}\to\F_q$. If it is fixed, then
+$L((a,x),(b,x+d))=\phi_{ab}(d)$ for maps $\phi_{ab}:E_{ab}\to\Sigma_c$. Every row and every column of $L$ contains
+each symbol exactly once if and only if, for both $c$:
+\begin{enumerate}
+ \item[(L1)] for each $a$, $d\mapsto h_{ab}(d)$ (resp.\ $\phi_{ab}(d)$) is a bijection $E_{a0}\sqcup E_{a1}\to\F_q$
+       (resp.\ $\to\Sigma_c$);
+ \item[(L2)] for each $b$, $d\mapsto h_{ab}(d)-d$ (resp.\ $\phi_{ab}(d)$) is a bijection $E_{0b}\sqcup E_{1b}\to\F_q$
+       (resp.\ $\to\Sigma_c$).
+\end{enumerate}
+Here (L2) comes from column $(b,y)$, which meets the offset $d$ of the block $(a,b)$ in row $(a,y-d)$, with phase
+$y+h_{ab}(d)-d$. A family $h=(h_{ab})$ satisfying (L1) and (L2) on a pattern $E$ is a \emph{layer} on $E$, and a family
+$\phi$ satisfying the versions in parentheses is a \emph{fixed layer}. Ordering $E_{a0}\sqcup E_{a1}$ and
+$E_{0b}\sqcup E_{1b}$ with the first set first, we give a layer $h$ the \emph{sign} $\omega(h)$, the product of the signs
+of its two (L1) bijections and its two (L2) bijections, and the \emph{phase sums} $\Phi_{ab}(h)=\sum_{d\in E_{ab}}h_{ab}(d)$.
+
+\begin{lemma}\label{lem:factor}
+For $\ell\in\{\ell_0,\ell_B,\ell_C\}$ and $L\in\Fix(\langle\ell\rangle)$, $\eps(L)$ is the product of $\omega(h)$ over
+the moving symbol blocks of $L$ (and is $1$ if there are none).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:signs}(a) we may use the rows $(a,0)$ and the columns $(b,0)$. In column $(b,0)$ we index the rows of
+each block by $d=-x$, which changes its sign by $\chi(-1)^2=1$. Then row $(a,0)$ sends column $(b,d)$, and column $(b,0)$
+sends row $(a,d)$, to the entry of offset $d$ in the block $(a,b)$, read as $h_{ab}(d)$, resp.\ $h_{ab}(d)-d$, or as
+$\phi_{ab}(d)$. By the rule for disjoint unions, each of these four signs is the product of its two layer parts and of the
+sign of the shuffle that lists the $\Sigma_0$-positions first. For a set $Y\subseteq\F_q$ let $\mathrm{inv}(Y)$ count the
+pairs $d'<d$ with $d'\notin Y\ni d$. The shuffle for row $a$ has $\mathrm{inv}(O_{a0})+\mathrm{inv}(O_{a1})+|O_{a1}|\,
+|O^c_{a0}|$ inversions, and that for column $b$ has $\mathrm{inv}(O_{0b})+\mathrm{inv}(O_{1b})+|O_{1b}|\,|O^c_{0b}|$.
+The total, $2\sum_{ab}\mathrm{inv}(O_{ab})+2(q-m)^2+2m^2$, is even. Finally, a fixed layer contributes $+1$. Indeed, with
+$Y=\phi_{00}(E_{00})$, (L1) and (L2) give $\phi_{01}(E_{01})=\phi_{10}(E_{10})=\Sigma_c\setminus Y$ and
+$\phi_{11}(E_{11})=Y$. The rows $0$ and the columns $0$ each contribute $\theta(Y,\Sigma_c\setminus Y)$, the rows $1$
+and the columns $1$ each contribute $\theta(\Sigma_c\setminus Y,Y)$, and each $\sgn\phi_{ab}$ occurs twice.
+\end{proof}
+
+\begin{lemma}\label{lem:strata}
+\textup{(a)} $S(\langle\ell_0\rangle)=\binom{2q}q(q!)^4=(2q)!\,(q!)^2$, and every square fixed by $\ell_0$ is even.
+\textup{(b)} For $\ell\in\{\ell_B,\ell_C\}$, a square $L\in\Fix(\langle\ell\rangle)$ of mixed stratum has
+$\Stab_P(L)=\langle\ell\rangle$. So the squares of mixed stratum $m$ form $P$-orbits of size $q^5$, each of constant
+sign.
+\textup{(c)} The homogeneous strata contribute exactly $2(q!)^2\tau_q^2$ to $S(\langle\ell_B\rangle)$ and $2\tau_q^4$ to
+$S(\langle\ell_C\rangle)$.
+\end{lemma}
+
+\begin{proof}
+(a) Here $L((a,x),(b,y))=f_{ab}(y-x)$ with injective maps $f_{ab}$ from $\F_q$ to the symbols. With $Y=f_{00}(\F_q)$, the rows and columns force
+$f_{11}(\F_q)=Y$ and $f_{01}(\F_q)=f_{10}(\F_q)=Y^c$. Conversely, any $q$-set $Y$ of symbols and four such bijections give
+a fixed Latin square. This gives $\binom{2q}{q}(q!)^4$ squares. Since $\ell_0$ fixes every symbol, $\eps=1$ by
+Lemma~\ref{lem:factor}.
+
+(b) Let $g=(u_0,u_1;v_0,v_1;w_0,w_1)$ fix $L$. It sends the cells of offset $d$ in the block $(a,b)$ to those of offset
+$d+v_b-u_a$, and $\Sigma_0$ to itself. Therefore $O_{ab}+(v_b-u_a)=O_{ab}$. For $\ell_B$, $g$ maps the block $00$ to itself.
+The translation $w_0$ of $\Sigma_0$ therefore preserves the $m$ fixed symbols of the block $00$, and $w_0=0$ as $0<m<q$.
+Each $O_{ab}$ is a nonempty proper subset of $\F_q$. Since $q$ is prime, a nonzero translation of $\F_q$ has the single
+orbit $\F_q$ and fixes no such subset. It follows that $v_b=u_a$ for all $a,b$, and all four equal some
+$s_0\in\F_q$. A moving entry $(c,x+z)$ at $((a,x),(b,x+d))$ goes to $(c,x+z+w_c)$, which must be the entry $(c,x+s_0+z)$
+at $((a,x+s_0),(b,x+s_0+d))$. Thus $w_c=s_0$, and $g\in\langle\ell\rangle$. As $P$ is abelian, it permutes
+$\Fix(\langle\ell\rangle)$, keeping strata and $\eps$.
+
+(c) For $m=q$, $O=(\F_q,\emptyset;\emptyset,\F_q)$. By (L1) and (L2), a moving layer on $O$ or $O^c$ is a pair of
+complete maps $h_{00},h_{11}$ (resp.\ $h_{01},h_{10}$), of sign $\prod\sgn(h_{ab})\sgn(h_{ab}-\mathrm{id})$. A fixed
+layer on $O$ is a pair of bijections $\F_q\to\Sigma_0$. By Lemma~\ref{lem:factor}, the stratum $m=q$ contributes
+$\tau_q^4$ for $\ell_C$ and $(q!)^2\tau_q^2$ for $\ell_B$. Interchanging the symbol blocks (for $\ell_C$) or the column
+blocks (for $\ell_B$) commutes with $\ell$, keeps $\eps$, and exchanges the strata $m$ and $q-m$. Hence the stratum
+$m=0$ contributes the same.
+\end{proof}
+
+For $0<m<q$ let $N_{B,m}$ (resp.\ $N_{C,m}$) be the signed number of $P$-orbits of squares of mixed stratum $m$ fixed by
+$\ell_B$ (resp.\ $\ell_C$), and let $N_B=\sum_{0<m<q}N_{B,m}$ and $N_C=\sum_{0<m<q}N_{C,m}$. By Lemma~\ref{lem:strata},
+as integers,
+\begin{equation}\label{eq:SBSC}
+  S(\langle\ell_B\rangle)=2(q!)^2\tau_q^2+q^5N_B,\qquad
+  S(\langle\ell_C\rangle)=2\tau_q^4+q^5N_C .
+\end{equation}
+
+\begin{proposition}\label{prop:rankone}
+$\Delta_{2q}\equiv q^5(2N_B-N_C)\pmod{q^6}$. Hence $q^2\mid D_{2q}$ and $D_{2q}/q^2\equiv(2N_B-N_C)/2\pmod q$.
+\end{proposition}
+
+\begin{proof}
+By the count of shapes, Lemma~\ref{lem:strata}(a) and \eqref{eq:SBSC}, the sum of $S(H)$ over the subgroups of rank one
+is $\Xi+q^5\bigl(2(q-1)^4N_B+(q-1)^5N_C\bigr)$, where
+\[
+\Xi=(q-1)^3\tbinom{2q}{q}(q!)^4+4(q-1)^4(q!)^2\tau_q^2+2(q-1)^5\tau_q^4 .
+\]
+With $q!=q\,(q-1)!$ and $\tau_q=q\,t_q$,
+\[
+ \Xi/q^4=(q-1)^3\Bigl[2\bigl(((q-1)!)^2+(q-1)t_q^2\bigr)^2+\Bigl(\tbinom{2q}{q}-2\Bigr)((q-1)!)^4\Bigr].
+\]
+Here $((q-1)!)^2+(q-1)t_q^2\equiv1-1=0\pmod q$, by Wilson's theorem and Lemma~\ref{lem:complete}. Moreover
+$\binom{2q}{q}=2\prod_{i=1}^{q-1}(1+q/i)\equiv2\bigl(1+q\sum_{i=1}^{q-1}1/i\bigr)\equiv2\pmod{q^2}$, because
+$\sum_{i=1}^{q-1}1/i\equiv0\pmod q$ (pair $i$ with $q-i$). This congruence for $\binom{2q}{q}$, equivalently
+$\binom{2q-1}{q-1}\equiv1\pmod{q^2}$, is due to Babbage \cite{Bab19}. Hence
+$q^6\mid\Xi$. Also $2(q-1)^4\equiv2$ and $(q-1)^5\equiv-1\pmod q$, and therefore
+$\Delta_{2q}\equiv q^5(2N_B-N_C)\pmod{q^6}$.
+
+Finally, $(2q)!\,(2q-1)!=q^3\Lambda$, where $\Lambda$ is $2$ times the product of the integers in four complete systems of
+nonzero residues modulo $q$. Thus $\Lambda\equiv2(-1)^4=2\pmod q$ by Wilson's theorem. By \eqref{eq:normal}, $q^3\Lambda\,D_{2q}\equiv q^5(2N_B-N_C)\pmod{q^6}$. This
+gives $q^2\mid D_{2q}$ and then $\Lambda\,D_{2q}/q^2\equiv2N_B-N_C\pmod q$. As $\Lambda\equiv2\pmod q$, this is the
+statement.
+\end{proof}
+
+\subsection{Layers and traces}\label{ss:layers}
+
+To count the mixed orbits, we choose in each of them the squares whose pattern and layers are centered. A pattern
+is \emph{centered} if every $O_{ab}$ has element sum $s(O_{ab})=0$ in $\F_q$ (then $O^c$ is centered too). A
+layer is \emph{centered} if all its phase sums vanish. For a centered pattern $E$ let $\Omega(E)=\sum_h\omega(h)$, the
+sum over the centered layers $h$ on $E$.
+
+\begin{lemma}\label{lem:layers}
+For $0<m<q$, with sums over the centered patterns $O$ of size $m$,
+\[
+ N_{B,m}=(q-1)!\,m!\,(q-m)!\sum_O\Omega(O^c),\qquad N_{C,m}=\sum_O\Omega(O)\,\Omega(O^c).
+\]
+\end{lemma}
+
+\begin{proof}
+A square of mixed stratum $m$ fixed by $\ell_C$ is a pattern $O$ of size $m$ with layers $h^{(0)}$ on $O$ and $h^{(1)}$ on
+$O^c$, of sign $\omega(h^{(0)})\omega(h^{(1)})$. A square fixed by $\ell_B$ is a pattern $O$ with a fixed layer $\phi$ on $O$ and
+a layer $h$ on $O^c$, of sign $\omega(h)$ (Lemma~\ref{lem:factor}). The element $g\in P$ sends these data to
+$O_{ab}+(v_b-u_a)$, $h^{(c)}_{ab}(\cdot-v_b+u_a)+w_c-u_a$ and $g_\Sigma\circ\phi_{ab}(\cdot-v_b+u_a)$. The elements with $u_0=0$
+form a transversal of $\langle\ell\rangle$ in $P$. By Lemma~\ref{lem:strata}(b), they act simply transitively on each
+mixed orbit.
+
+We proceed in three steps: center the pattern using row and column translations with $u_0=0$;
+center each moving layer using symbol translations; then count the centered squares remaining in each orbit.
+There will be one for shape $C$ and $q$ for shape $B$: the residual translation $w_0$ of the fixed symbol block
+in shape $B$ accounts for the division by $q$ in $N_{B,m}$.
+
+For a moving layer on $E$, each bijection in (L1)
+has image $\F_q$, whose element sum is $0$ because $q$ is odd. The same holds for each bijection in (L2). Thus
+\[
+ \sum_{a,b}\sum_{d\in E_{ab}}h_{ab}(d)=0,
+ \qquad
+ \sum_{a,b}\sum_{d\in E_{ab}}\bigl(h_{ab}(d)-d\bigr)=0.
+\]
+Subtracting gives $\sum_{ab}\sum_{d\in E_{ab}}d=0$, and therefore $\sum_{ab}s(O_{ab})=0$.
+For $\ell_C$ we take $E=O$, and for $\ell_B$ we take $E=O^c$ and
+use $s(O^c_{ab})=-s(O_{ab})$. Let $\bar o_{ab}=s(O_{ab})/|O_{ab}|$ be the mean of
+$O_{ab}$ (the sizes $m$ and $q-m$ are nonzero in $\F_q$, as $0<m<q$). Since $q-m=-m$ in $\F_q$, the relation $\sum_{ab}s(O_{ab})=0$ reads
+$m(\bar o_{00}-\bar o_{01}-\bar o_{10}+\bar o_{11})=0$, and so $\bar o_{00}-\bar o_{01}-\bar o_{10}+\bar o_{11}=0$. Therefore $(u_0,u_1,v_0,v_1)=(0,\bar o_{10}-\bar o_{00},-\bar o_{00},-\bar o_{01})$ is the unique choice with
+$u_0=0$ that centers $O$. For a centered pattern, (L1) and (L2) give $\Phi_{a0}+\Phi_{a1}=0=\Phi_{0b}+\Phi_{1b}$ for a
+moving layer. Its phase sums thus vanish once $\Phi_{00}$ does. Moreover, $w_c$ adds $|E_{00}|\,w_c$ to $\Phi_{00}$. We
+conclude that each mixed $\ell_C$-orbit contains exactly one square with $O,h^{(0)},h^{(1)}$ centered, and each mixed
+$\ell_B$-orbit contains exactly $q$ (differing in $w_0$).
+
+For a centered pattern, a fixed layer is a choice of
+$Y=\phi_{00}(O_{00})\subseteq\Sigma_0$ with $|Y|=m$ and of four bijections onto $Y$ or its complement. There are
+$\binom qm(m!)^2((q-m)!)^2=q!\,m!\,(q-m)!$ such choices. As each mixed $\ell_B$-orbit contains exactly $q$ centered squares, dividing by $q$
+gives $N_{B,m}$. For $\ell_C$, the layers $h^{(0)}$ on $O$ and $h^{(1)}$ on $O^c$ can be chosen independently, which gives
+$N_{C,m}$.
+\end{proof}
+
+\emph{Trace forms.} Lemma~\ref{lem:layers} expresses the mixed-orbit counts through signed layer counts
+$\Omega(E)$. We now encode the bijections of a layer by coefficients of minors, so that summing over centered
+patterns becomes a matrix trace. These identities are over the integers; we reduce them modulo $q$ only in
+Section~\ref{ss:eval}.
+For $0<k<q$ and $k$-subsets $Y,I,J$ of $\F_q$ let $Z_Y(I,J)$ be the sum of
+$\sgn(h)\sgn(h-\mathrm{id})$ over the bijections $h:Y\to I$ for which $h-\mathrm{id}:Y\to J$ is also a bijection. Let
+$\Gamma(x)=\sum_{d\in\F_q}x_dT_d$, with independent variables $x_d$ and the $q\times q$ matrices $(T_d)_{ij}=[i-j=d]$ on
+$\F_q$. Thus $\Gamma(x)$ is a generic circulant matrix. We write $[x^Y]$ for the coefficient of $\prod_{d\in Y}x_d$,
+and $\Gamma(x)[I,J]$ for the submatrix with rows $I$ and columns $J$.
+
+Let $\mathcal C_m$ be the set of centered $m$-subsets of $\F_q$, and $K=|\mathcal C_m|$.
+A nonzero translation generates the additive group of $\F_q$, so it fixes no nonempty proper subset.
+Since $0<m<q$, each translation orbit of $m$-subsets has $q$ members. Translation changes the element sum by $m$
+times the shift, so exactly one member is centered. Hence $K=\binom qm/q$.
+
+For $X\in\mathcal C_m$ let $\mathcal A_X$ and $\mathcal B_X$ be the
+$\mathcal C_m\times\mathcal C_m$ matrices
+\[
+  \mathcal A_X(I,J)=Z_X(I,J),\qquad \mathcal B_X(I,J)=\theta(I)\theta(J)Z_{X^c}(I^c,J^c),
+\]
+and put $\mathcal E=\sum_{X\in\mathcal C_m}\mathcal A_X$ and $\mathcal F=\sum_{X\in\mathcal C_m}\mathcal B_X$.
+The matrices $\mathcal A_X,\mathcal B_X,\mathcal E,\mathcal F$ have their rows and columns indexed by
+$\mathcal C_m$, so they have size $K\times K$.
+
+Put $\mathcal U=\sum_{X\in\mathcal C_m}\mathcal A_X\otimes\mathcal B_X$ and let $\mathcal S$ be the swap of the two tensor
+factors: $\mathcal S(\mathbf e_I\otimes\mathbf e_J)=\mathbf e_J\otimes\mathbf e_I$, where $\mathbf e_I$ is the basis vector indexed by $I\in\mathcal C_m$.
+The rows and columns of $\mathcal U$ and $\mathcal S$ are indexed by
+ordered pairs from $\mathcal C_m$, so they have size $K^2\times K^2$.
+
+\begin{lemma}\label{lem:traces}
+\textup{(a)} $Z_Y(I,J)=[x^Y]\det\Gamma(x)[I,J]$.
+\textup{(b)} For a centered pattern $O$ of size $m$ put $X_1=O_{00}$, $X_2=O_{01}^c$, $X_3=O_{10}^c$, $X_4=O_{11}$, all in
+$\mathcal C_m$. Then
+$\Omega(O)=\mathrm{tr}(\mathcal A_{X_1}\mathcal B_{X_3}^T\mathcal A_{X_4}\mathcal B_{X_2}^T)$ and
+$\Omega(O^c)=\mathrm{tr}(\mathcal B_{X_1}\mathcal A_{X_3}^T\mathcal B_{X_4}\mathcal A_{X_2}^T)$.
+\textup{(c)} $\mathcal A_X^T=\mathcal A_{-X}$ and $\mathcal B_X^T=\mathcal B_{-X}$, so $\mathcal E,\mathcal F,\mathcal U$
+are symmetric.
+\textup{(d)} As integers, $\sum_O\Omega(O^c)=\mathrm{tr}((\mathcal E\mathcal F)^2)$ and
+$N_{C,m}=\mathrm{tr}((\mathcal U\mathcal S)^4)$.
+\end{lemma}
+
+\begin{proof}
+(a) A term of $\det\Gamma(x)[I,J]$ is a bijection $f:I\to J$ of weight $\sgn(f)\prod_{i\in I}x_{i-f(i)}$. It gives the
+monomial $\prod_{d\in Y}x_d$ if and only if the differences $i-f(i)$ are distinct and form $Y$. Then $h(i-f(i))=i$ defines
+$h:Y\to I$ with $h-\mathrm{id}=f\circ h:Y\to J$. Conversely, $f=(h-\mathrm{id})\circ h^{-1}$. Finally,
+$\sgn f=\sgn(h)\sgn(h-\mathrm{id})$.
+
+(b) Let $E$ be a centered pattern, $k=|E_{00}|$, and $h$ a centered layer on $E$. The images $I_{ab}=h_{ab}(E_{ab})$ and
+the difference sets $J_{ab}=(h_{ab}-\mathrm{id})(E_{ab})$ are centered, and (L1), (L2) say $I_{a1}=I_{a0}^c$ and
+$J_{1b}=J_{0b}^c$. Put $I=I_{00}$, $J=J_{00}$, $J^*=J_{01}^c$ and $I^*=I_{10}^c$, all in $\mathcal C_k$. By the rule for
+disjoint unions (Section~\ref{ss:signs}), $\omega(h)=\theta(I)\theta(J)\theta(J^*)\theta(I^*)\prod_{ab}\sgn(h_{ab})\sgn(h_{ab}-\mathrm{id})$.
+Therefore $\Omega(E)$ is the sum over $I,J,I^*,J^*\in\mathcal C_k$ of
+\[
+Z_{E_{00}}(I,J)\,\bigl[\theta(I^*)\theta(J)Z_{E_{10}}(I^{*c},J^c)\bigr]\,Z_{E_{11}}(I^*,J^*)\,
+\bigl[\theta(I)\theta(J^*)Z_{E_{01}}(I^c,J^{*c})\bigr].
+\]
+For $E=O$, since $E_{00}=X_1$, $E_{11}=X_4$, $E_{10}=X_3^c$ and $E_{01}=X_2^c$, the four factors are
+$\mathcal A_{X_1}(I,J)$, $\mathcal B_{X_3}(I^*,J)$, $\mathcal A_{X_4}(I^*,J^*)$ and $\mathcal B_{X_2}(I,J^*)$, and the sum over
+$I,J,I^*,J^*$ is the first trace. For $E=O^c$, we re-index $\mathcal C_{q-m}$ by $\mathcal C_m$ through $I\mapsto I^c$.
+As $\theta(I^c)=\theta(I)$, the four factors, in the order of the trace, become $\Theta\mathcal B_{X_1}\Theta$,
+$\Theta\mathcal A_{X_3}^T\Theta$, $\Theta\mathcal B_{X_4}\Theta$ and $\Theta\mathcal A_{X_2}^T\Theta$ with
+$\Theta=\mathrm{diag}(\theta(I))$, and the $\Theta$'s cancel in the trace.
+
+(c) The map $h\mapsto(h-\mathrm{id})\circ(-\mathrm{id})$ sends the maps counted by $Z_Y(J,I)$ bijectively to those counted
+by $Z_{-Y}(I,J)$, exchanging the roles of $h$ and $h-\mathrm{id}$. The two negations of the domain have equal signs. Also
+$-X\in\mathcal C_m$ and $(-X)^c=-(X^c)$.
+
+(d) The centered patterns correspond bijectively to the quadruples $(X_1,\dots,X_4)\in\mathcal C_m^4$. Summing (b) gives
+$\sum_O\Omega(O^c)=\mathrm{tr}(\mathcal F\mathcal E^T\mathcal F\mathcal E^T)=\mathrm{tr}((\mathcal E\mathcal F)^2)$ by (c).
+By Lemma~\ref{lem:layers}, $N_{C,m}=\sum_O\Omega(O)\Omega(O^c)$.
+For a fixed quadruple $(X_1,X_2,X_3,X_4)$, part (b) and the identity
+$\mathrm{tr}(P)\mathrm{tr}(Q)=\mathrm{tr}(P\otimes Q)$ give
+\[
+\begin{aligned}
+ \Omega(O)\Omega(O^c)=\mathrm{tr}\bigl(&
+ (\mathcal A_{X_1}\otimes\mathcal B_{X_1})
+ (\mathcal B_{X_3}^T\otimes\mathcal A_{X_3}^T)\\
+ &\cdot(\mathcal A_{X_4}\otimes\mathcal B_{X_4})
+ (\mathcal B_{X_2}^T\otimes\mathcal A_{X_2}^T)\bigr).
+\end{aligned}
+\]
+Since the four subsets defining a centered pattern are independent subject to their prescribed sizes and zero element
+sums, the four $X_i$ range independently over $\mathcal C_m$. Summing each of the first and third factors over its own index
+gives $\mathcal U$; summing each of the second and fourth gives $\mathcal S\mathcal U^T\mathcal S$, since
+$\mathcal B^T\otimes\mathcal A^T=\mathcal S(\mathcal A\otimes\mathcal B)^T\mathcal S$. Hence
+\[
+ N_{C,m}=\mathrm{tr}\bigl(\mathcal U\cdot\mathcal S\mathcal U^T\mathcal S
+                   \cdot\mathcal U\cdot\mathcal S\mathcal U^T\mathcal S\bigr)
+        =\mathrm{tr}((\mathcal U\mathcal S)^4),
+\]
+using $\mathcal U^T=\mathcal U$ from (c) and $\mathcal S^2=1$.
+\end{proof}
+
+\subsection{Evaluation modulo \texorpdfstring{$q$}{q}}\label{ss:eval}
+
+\begin{proposition}\label{prop:zeval}
+$N_{B,m}\equiv N_{C,m}\equiv 1/m^2\pmod q$ for $0<m<q$.
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:layers} and~\ref{lem:traces} we must evaluate $\mathrm{tr}((\mathcal E\mathcal F)^2)$ and
+$\mathrm{tr}((\mathcal U\mathcal S)^4)$ in $\F_q$.
+
+\emph{Full operators.} We index by all $m$-subsets of $\F_q$ and let $A(x)_{I,J}=\det\Gamma(x)[I,J]$ and
+$B(x)_{I,J}=\theta(I)\theta(J)\det\Gamma(x)[I^c,J^c]$ (matrices of integer polynomials), and for an $m$-subset $X$ let
+$\widehat{\mathcal A}_X=[x^X]A(x)$ and $\widehat{\mathcal B}_X=[x^{X^c}]B(x)$. By Lemma~\ref{lem:traces}(a), a nonzero
+entry $\widehat{\mathcal A}_X(I,J)$ needs $s(I)-s(J)=s(X)$, and a nonzero entry $\widehat{\mathcal B}_X(I,J)$ needs
+$s(I^c)-s(J^c)=s(X^c)$. This is the same condition. Now we reduce modulo $q$. Let $V=\F_q^{\,q}$ with basis
+$(\mathbf e_i)_{i\in\F_q}$, $W=\wedge^mV$ with basis $(\mathbf e_I)$, and $W_s=\langle\mathbf e_I:s(I)=s\rangle$. For
+centered $X$ both operators preserve every $W_s$, and their matrices on $W_0$ are $\mathcal A_X$ and $\mathcal B_X$. So
+$\widehat{\mathcal E}=\sum_{X\in\mathcal C_m}\widehat{\mathcal A}_X$, $\widehat{\mathcal F}=\sum_{X\in\mathcal C_m}
+\widehat{\mathcal B}_X$ and $\widehat{\mathcal U}=\sum_{X\in\mathcal C_m}\widehat{\mathcal A}_X\otimes\widehat{\mathcal B}_X$
+restrict to $\mathcal E$, $\mathcal F$ on $W_0$ and to $\mathcal U$ on $W_0\otimes W_0$, which the swap also preserves.
+
+\emph{A triangular basis.} As $T_1^q=1$, in characteristic $q$ we have $(T_1-1)^q=0$. We fix a basis
+$\mathbf b_1,\dots,\mathbf b_q$ of $V$ in which $T_1-1$ is strictly upper triangular. Then every $T_d=T_1^d$ and every
+$T_d^T=T_{-d}$ is upper unitriangular in this basis. Here the transpose refers to the original cyclic basis.
+Consequently $\Gamma(x)$ and the operator with standard matrix
+$\Gamma(x)^T$ are upper triangular with all diagonal entries equal to $\sum_dx_d$. In particular, $\det\Gamma(x)=(\sum_dx_d)^q$ in $\F_q[x]$. Fix
+a total order $\preceq$ on the $m$-subsets of $\{1,\dots,q\}$ that refines the componentwise order of their increasing
+lists. If an operator is upper triangular in $(\mathbf b_j)$, its $m$-th exterior power has, in the basis
+$\mathbf b_R=\wedge_{j\in R}\mathbf b_j$, entries only from $\mathbf b_R$ to $\mathbf b_{R'}$ with $R'\preceq R$. Indeed, the entry is the minor on the rows $R'$ and the
+columns $R$. A nonzero term of this minor matches the elements of $R$ with those of $R'$ so that each element of $R'$ is
+at most its partner, which forces the $k$th smallest element of $R'$ to be at most the $k$th smallest element of $R$
+for every $k$. The diagonal entries are products of $m$ diagonal entries. So $A(x)=\wedge^m\Gamma(x)$ is upper
+triangular with diagonal $(\sum_dx_d)^m$. By Jacobi's complementary-minor identity (see, for example, \cite{HJ13}), for
+an invertible $q\times q$ matrix $\Gamma$ and $m$-subsets $I,J$,
+$\det\bigl((\Gamma^T)^{-1}\bigr)[I,J]=(-1)^{\iota(I)+\iota(J)}\det\Gamma[I^c,J^c]/\det\Gamma$. With
+$\theta(I)\theta(J)=(-1)^{\iota(I)+\iota(J)}$ (as $|I|=|J|$, this sign is the same whether the
+indices run over $1,\dots,q$ or over $0,\dots,q-1$), over $\F_q(x)$ we get
+$B(x)=\det\Gamma(x)\cdot\wedge^m\bigl((\Gamma(x)^T)^{-1}\bigr)$.
+Here $\Gamma(x)^T$ is upper triangular in the same basis $(\mathbf b_j)$ as $\Gamma(x)$, by
+$T_d^T=T_{-d}$. Its inverse is upper triangular there too. Thus $B(x)$ is upper triangular in $(\mathbf b_R)$ with diagonal
+$(\sum_dx_d)^q(\sum_dx_d)^{-m}=(\sum_dx_d)^{q-m}$. Let $Q_0$ be the constant matrix of this change of basis of $W$.
+Since $Q_0$ is constant, conjugation by $Q_0$ commutes with taking the coefficient of a monomial:
+$Q_0^{-1}\widehat{\mathcal A}_XQ_0=[x^X](Q_0^{-1}A(x)Q_0)$. Therefore, for every $m$-subset $X$,
+$\widehat{\mathcal A}_X$ and $\widehat{\mathcal B}_X$ are upper triangular in $(\mathbf b_R)$ with constant diagonals
+$[x^X](\sum_dx_d)^m=m!$ and $[x^{X^c}](\sum_dx_d)^{q-m}=(q-m)!$.
+
+\emph{Traces.} The triangular basis on the whole space need not respect $W_0$; we therefore use nilpotence before restricting.
+As integers, $K\,m!\,(q-m)!=(q-1)!$. As sums over the $K$ sets $X\in\mathcal C_m$,
+$\widehat{\mathcal E}$ and $\widehat{\mathcal F}$ are upper triangular with diagonals $K\,m!$ and $K\,(q-m)!$. Hence
+$\widehat{\mathcal E}\widehat{\mathcal F}-K(q-1)!\cdot\mathrm{id}$ is nilpotent.
+Both $\widehat{\mathcal E}$ and $\widehat{\mathcal F}$ preserve $W_0$, as shown above, so their product and this
+nilpotent difference preserve $W_0$ too. If a power of an operator is zero, the same power of its restriction to an
+invariant subspace is zero. Therefore $\mathcal E\mathcal F-K(q-1)!\cdot\mathrm{id}$ is nilpotent on $W_0$, of
+dimension $K$, and we get $\mathrm{tr}((\mathcal E\mathcal F)^2)=
+K\bigl(K(q-1)!\bigr)^2$. In the basis $(\mathbf b_R\otimes\mathbf b_{R'})$ each $\widehat{\mathcal A}_X\otimes\widehat{\mathcal B}_X$
+has entries from $\mathbf b_J\otimes\mathbf b_{J'}$ to $\mathbf b_I\otimes\mathbf b_{I'}$ only if $I\preceq J$ and $I'\preceq J'$, and diagonal
+$m!\,(q-m)!$. So $\widehat{\mathcal U}$ has this support and diagonal $(q-1)!$, and so does
+$\mathcal S\widehat{\mathcal U}\mathcal S$, as both tensor factors use the same basis. Such operators are closed under
+products, with the diagonals multiplying. Thus $(\widehat{\mathcal U}\mathcal S)^2=\widehat{\mathcal U}(\mathcal
+S\widehat{\mathcal U}\mathcal S)$ has this support with diagonal $((q-1)!)^2$, and $(\widehat{\mathcal U}\mathcal S)^4-
+((q-1)!)^4\cdot\mathrm{id}$ is nilpotent, although $\mathcal S$ itself need not be triangular. Restricting to $W_0\otimes W_0$, of dimension $K^2$:
+$\mathrm{tr}((\mathcal U\mathcal S)^4)=K^2((q-1)!)^4$.
+
+\emph{Arithmetic.} First,
+$K=\binom{q-1}{m-1}/m\equiv(-1)^{m-1}/m\not\equiv0\pmod q$, since $0<m<q$.
+Thus division by $K$ is valid in $\F_q$. Wilson's theorem gives $(q-1)!\equiv-1$, and the integer identity
+$K\,m!\,(q-m)!=(q-1)!$ then gives $m!\,(q-m)!\equiv-1/K$. Consequently
+$N_{C,m}\equiv K^2=1/m^2$, $\sum_O\Omega(O^c)\equiv K^3$, and by Lemma~\ref{lem:layers},
+$N_{B,m}\equiv(q-1)!\,m!\,(q-m)!\,K^3\equiv(-1)(-1/K)K^3=K^2=1/m^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twoq}]
+By Propositions~\ref{prop:rankone} and~\ref{prop:zeval}, $q^2\mid D_{2q}$ and
+\[
+2N_B-N_C\equiv\sum_{m=1}^{q-1}\frac1{m^2}=\sum_{x\in\F_q^*}x^2\pmod q,
+\]
+as inversion permutes $\F_q^*$. For $q\ge5$ we pick $y\in\F_q^*$ with $y^2\ne1$. Then
+$\sum_xx^2=\sum_x(yx)^2=y^2\sum_xx^2$. So the sum is $0$, and $q^3\mid D_{2q}$. For $q=3$ the sum is $2$. Thus
+$D_6/9\equiv1\pmod 3$ and $9\,\|\,D_6$, in agreement with $D_6=2^8\,3^2$ \cite{SW12}.
+\end{proof}
