@@ -46,8 +46,9 @@ subgroups, congruences}
 \newcommand{\paperversion}{v2}
 \renewcommand{\datename}{}
 \date{}
-\dedicatory{\upshape\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24575579}{First version: November 26, 2026.}\textsuperscript{\normalfont 1}\quad This version: December 20, 2026.}
+\dedicatory{\upshape\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24575579}{November 26, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/MBKBZ.QKQVI}{mathpreprints.org/MBKBZ.QKQVI}}
 
+\dimen\footins=9.2in
 \begin{document}
 
 \begin{abstract}
@@ -62,8 +63,7 @@ prime, and $c_n=1$ otherwise. So, for $n>2$, such congruences can prove the conj
 order, $26$, needs a different method. The main tool is an exact identity expressing $L^e_n-L^o_n$, up to sign, as $(n-1)!$
 times a circuit-partition-polynomial value for the complete directed graph with two loops at each vertex.
 Successive vertex removals give a quadratic lower bound for the exponent of each fixed prime.
-A separate signed count of fixed Latin squares handles $q=n/2$.
-These results are verified in Lean.\footnotemark[2]
+A separate signed count of fixed Latin squares handles $q=n/2$.\hspace{0.2em}\footnotemark[2]
 \end{abstract}
 
 \maketitle
@@ -72,12 +72,13 @@ These results are verified in Lean.\footnotemark[2]
 \skip\footins=7pt plus 6pt minus 3pt
 \enlargethispage{44pt}
 \vspace{-14pt}
-\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/main/timestamps}{timestamp proofs} on GitHub):
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
-\item \textbf{2026-11-27, 03:16 UTC} --- v1.60 / first public Zenodo release (dated November 26, 2026 ET; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.24575579}{doi:10.5281/zenodo.24575579} (latest at \href{https://doi.org/10.5281/zenodo.24575578}{doi:10.5281/zenodo.24575578}; Lean~4 formalization at GitHub tag \texttt{v1.60}).
-\item \textbf{2026-12-20, 19:56 UTC} --- v2 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25461864}{doi:10.5281/zenodo.25461864} and GitHub \url{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v2}
+\item \textbf{2026-11-27, 03:16 UTC} --- v1.60: \href{https://doi.org/10.5281/zenodo.24575579}{doi:10.5281/zenodo.24575579} (latest \href{https://doi.org/10.5281/zenodo.24575578}{24575578}) $\cdot$ \href{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v1.60}{GitHub v1.60} $\cdot$ \href{https://hexagonmath.org/2611.01164}{Hexagon 2611.01164}
+\item \textbf{2026-12-20, 20:32 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25461864}{doi:10.5281/zenodo.25461864} $\cdot$ \href{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 03:36 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25550728}{doi:10.5281/zenodo.25550728} $\cdot$ \href{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{\raggedright These results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000004&version=1} for the three main theorems. Lean source: \url{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v1.60/lean} Details: The paper comparison on v1.60 covers 43 statements, including the results of Drisko and of Stones and Wanless used here. The registration on v1.61 covers Theorems A, B and C.}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v1.60/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-11-29-000004} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000004&version=1} registers 3 selected statements, covering Theorems~A, B, and~C, on tag \url{https://github.com/david44hello/paper_alon-tarsi-1992-congruences/tree/v1.61/lean} ). All 43 checked statements (Theorems~A, B, and~C, Theorems~4.1, 5.5, and~6.1, Corollaries~3.4 and~4.2, Propositions~3.5--3.6, 6.9, and~6.12, the lemmas of~Sections~3, 5, and~6, Remark~5.2, the in-text identities and small-order bounds, and the cited theorems of Drisko and of Stones and Wanless) are proved unconditionally using only Lean's three standard axioms.}
 \setcounter{footnote}{2}
 
 \input{sec1_intro.tex}
@@ -90,7 +91,7 @@ These results are verified in Lean.\footnotemark[2]
 \input{sec8_discussion.tex}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Google's Gemini, Anthropic's Claude and OpenAI's ChatGPT. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \input{refs.tex}
 
